@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy import URL
 
@@ -18,6 +19,8 @@ class Settings(BaseSettings):
     postgres_port: int = 5433
     # Opcional: sin token la aplicación funciona, solo no descarga de SiAR.
     siar_token: str | None = None
+    # Firma las sesiones. Sin valor por defecto a propósito.
+    jwt_secret: str = Field(min_length=32)
 
     @property
     def database_url(self) -> URL:
