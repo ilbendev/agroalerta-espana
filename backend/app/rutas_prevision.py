@@ -1,28 +1,18 @@
-from datetime import date, datetime, timedelta
+from datetime import date
 from typing import Annotated
-from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy import select
 
-from .esquemas import (
-    DiaEnRiesgo,
-    DiaPrevisto,
-    EstacionEnRiesgo,
-    PrevisionOut,
-    RiesgosOut,
-)
+from .consultas_riesgo import buscar_riesgos
+from .esquemas import DiaPrevisto, PrevisionOut, RiesgosOut
+from .fechas import hoy
 from .orm import EstacionDB, PrevisionDB
 from .riesgos import UMBRAL_CALOR, UMBRAL_HELADA, TipoRiesgo, hay_calor, hay_helada
 from .rutas import Db, buscar_estacion
 from .sources.openmeteo import ATRIBUCION, DIAS
 
 router = APIRouter(tags=["previsión"])
-
-
-def hoy() -> date:
-    # El contenedor va en UTC; el día que importa es el de Murcia.
-    return datetime.now(ZoneInfo("Europe/Madrid")).date()
 
 
 Hoy = Annotated[date, Depends(hoy)]
@@ -74,41 +64,6 @@ def listar_riesgos(
     umbral: float | None = None,
 ) -> RiesgosOut:
     """Estaciones con al menos un día de riesgo en los próximos `dias` (hoy incluido)."""
-    helada = tipo is TipoRiesgo.helada
     if umbral is None:
-        umbral = UMBRAL_HELADA if helada else UMBRAL_CALOR
-    hasta = dia_actual + timedelta(days=dias - 1)
-
-    filas = db.execute(
-        select(PrevisionDB, EstacionDB)
-        .join(EstacionDB, EstacionDB.codigo == PrevisionDB.estacion_codigo)
-        .where(PrevisionDB.fecha.between(dia_actual, hasta))
-        .order_by(EstacionDB.codigo, PrevisionDB.fecha)
-    ).all()
-
-    en_riesgo: dict[str, EstacionEnRiesgo] = {}
-    for prevision, estacion in filas:
-        temperatura = prevision.temp_min if helada else prevision.temp_max
-        comprobar = hay_helada if helada else hay_calor
-        if not comprobar(temperatura, umbral):
-            continue
-        entrada = en_riesgo.setdefault(
-            estacion.codigo,
-            EstacionEnRiesgo(
-                codigo=estacion.codigo,
-                paraje=estacion.paraje,
-                municipio=estacion.municipio,
-                dias=[],
-            ),
-        )
-        entrada.dias.append(DiaEnRiesgo(fecha=prevision.fecha, temperatura=temperatura))
-
-    return RiesgosOut(
-        tipo=tipo,
-        umbral=umbral,
-        desde=dia_actual,
-        hasta=hasta,
-        fuente=ATRIBUCION,
-        actualizada_en=min((p.actualizada_en for p, _ in filas), default=None),
-        estaciones=list(en_riesgo.values()),
-    )
+        umbral = UMBRAL_HELADA if tipo is TipoRiesgo.helada else UMBRAL_CALOR
+    return buscar_riesgos(db, tipo, umbral, dia_actual, dias)

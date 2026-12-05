@@ -4,7 +4,7 @@ import pytest
 
 from app.carga import guardar_estaciones, guardar_previsiones
 from app.main import app
-from app.rutas_prevision import hoy
+from app.fechas import hoy
 from app.sources.modelos import Estacion, PrevisionDiaria
 
 HOY = date(2030, 1, 10)

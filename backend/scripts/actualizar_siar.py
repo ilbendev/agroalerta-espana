@@ -14,8 +14,8 @@ from sqlalchemy import func, select
 from app.carga import guardar_lecturas_siar
 from app.config import settings
 from app.db import SessionLocal
+from app.fechas import hoy
 from app.orm import EstacionDB, LecturaDB
-from app.rutas_prevision import hoy
 from app.sources import siar
 
 DIAS_INICIALES = 30
