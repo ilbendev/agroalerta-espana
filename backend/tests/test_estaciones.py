@@ -50,3 +50,9 @@ def test_rango_de_fechas_invertido(cliente, datos):
 
 def test_limite_maximo(cliente, datos):
     assert cliente.get("/estaciones/ZZ01/lecturas?limite=5000").status_code == 422
+
+
+def test_sin_desde_devuelve_las_mas_recientes_en_orden(cliente, datos):
+    respuesta = cliente.get("/estaciones/ZZ01/lecturas?limite=2")
+
+    assert [l["fecha"] for l in respuesta.json()] == ["2020-01-02", "2020-01-03"]

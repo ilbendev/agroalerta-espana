@@ -39,7 +39,10 @@ def listar_lecturas(
     hasta: date | None = None,
     limite: Annotated[int, Query(ge=1, le=1100)] = 366,
 ) -> Sequence[LecturaDB]:
-    """Lecturas ordenadas por fecha, como máximo `limite`."""
+    """Como máximo `limite` lecturas, en orden de fecha.
+
+    Sin `desde` devuelve las más recientes.
+    """
     if desde and hasta and desde > hasta:
         raise HTTPException(422, "'desde' no puede ser posterior a 'hasta'")
 
@@ -48,4 +51,7 @@ def listar_lecturas(
         consulta = consulta.where(LecturaDB.fecha >= desde)
     if hasta:
         consulta = consulta.where(LecturaDB.fecha <= hasta)
-    return db.scalars(consulta.order_by(LecturaDB.fecha).limit(limite)).all()
+    if desde:
+        return db.scalars(consulta.order_by(LecturaDB.fecha).limit(limite)).all()
+    recientes = db.scalars(consulta.order_by(LecturaDB.fecha.desc()).limit(limite)).all()
+    return recientes[::-1]
