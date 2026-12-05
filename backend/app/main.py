@@ -1,9 +1,11 @@
 from fastapi import FastAPI
 
 from .rutas import router as estaciones
+from .rutas_prevision import router as prevision
 
-app = FastAPI(title="AgroAlerta Murcia", version="0.2.0")
+app = FastAPI(title="AgroAlerta Murcia", version="0.3.0")
 app.include_router(estaciones)
+app.include_router(prevision)
 
 
 @app.get("/health")
