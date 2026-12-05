@@ -1,0 +1,5 @@
+# Con un nombre de dominio público, Caddy consigue y renueva el certificado solo.
+{$DOMINIO} {
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy web:8080
+}

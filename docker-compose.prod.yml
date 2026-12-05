@@ -1,0 +1,46 @@
+# Ajustes para un servidor público. Se usa junto al fichero principal:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+# Solo Caddy queda a la vista: pone el HTTPS y pasa las peticiones a la web.
+services:
+  proxy:
+    image: caddy:2-alpine
+    environment:
+      DOMINIO: ${DOMINIO:?falta en .env}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      # Los certificados se guardan para no pedirlos en cada arranque.
+      - caddydata:/data
+      - caddyconfig:/config
+    depends_on:
+      - web
+    restart: unless-stopped
+    networks:
+      default:
+        # La web solo acepta la IP del visitante si se la dice este contenedor.
+        ipv4_address: 172.30.57.11
+
+  # unless-stopped: todo vuelve a arrancar después de reiniciar el servidor.
+  db:
+    ports: !reset []
+    restart: unless-stopped
+
+  api:
+    ports: !reset []
+    restart: unless-stopped
+
+  web:
+    ports: !reset []
+    restart: unless-stopped
+
+  planificador:
+    restart: unless-stopped
+
+  bot:
+    restart: unless-stopped
+
+volumes:
+  caddydata:
+  caddyconfig:
