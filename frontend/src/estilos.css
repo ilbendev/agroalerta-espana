@@ -277,3 +277,21 @@ form.tarjeta {
   font: inherit;
   cursor: pointer;
 }
+
+.asistente {
+  max-width: 40rem;
+}
+
+.asistente textarea {
+  width: 100%;
+  padding: 0.4rem;
+  font: inherit;
+  font-weight: 400;
+  resize: vertical;
+}
+
+.respuesta {
+  /* Respeta los saltos de línea del texto sin interpretar nada más. */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

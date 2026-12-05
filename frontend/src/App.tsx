@@ -3,6 +3,7 @@ import { useSesion } from './api/sesion'
 import type { Estacion, Riesgos } from './api/tipos'
 import { useCuenta } from './api/useCuenta'
 import { useDatos } from './api/useDatos'
+import { Asistente } from './componentes/Asistente'
 import { BotonFavorita } from './componentes/BotonFavorita'
 import { Estado } from './componentes/Estado'
 import { FormularioAcceso, type ModoAcceso } from './componentes/FormularioAcceso'
@@ -125,6 +126,12 @@ export default function App() {
                 )}
               </>
             )}
+
+            {/* La clave de la sesión borra lo escrito al entrar o salir. */}
+            <Asistente
+              key={sesion.token ?? 'sin-sesion'}
+              pedirConSesion={sesion.token ? sesion.pedirConSesion : undefined}
+            />
 
             <section id="detalle">
               <label className="campo">
