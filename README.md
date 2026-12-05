@@ -9,9 +9,26 @@ alertas de heladas y calor. En desarrollo.
 | --- | --- | --- |
 | [Datos abiertos de la Región de Murcia](https://datosabiertos.regiondemurcia.es/) (IMIDA) | Histórico diario 2018-2020 y estaciones | Implementado |
 | [Open-Meteo](https://open-meteo.com/) (CC BY 4.0, uso no comercial) | Previsión para las alertas | Implementado |
-| [SiAR](https://www.siar.es/) (Ministerio de Agricultura) | Datos observados recientes | Pendiente |
+| [SiAR](https://www.siar.es/) (Ministerio de Agricultura) | Datos observados recientes de 32 estaciones | Implementado (necesita token) |
 
-Mientras no esté conectado SiAR, las alertas se basan en previsiones, no en mediciones.
+Las alertas se basan en previsiones, no en mediciones.
+
+### SiAR (opcional)
+
+Hay que darse de alta en la API desde [SiAR](https://www.siar.es/) y poner el token en
+`SIAR_TOKEN`, en `.env`. Sin token, el resto de la aplicación funciona igual.
+
+```powershell
+docker compose exec api python -m scripts.actualizar_siar
+```
+
+SiAR limita las descargas a 100 registros por minuto, así que la primera carga (30 días)
+tarda unos 10 minutos. También admite 10.000 registros al día, por eso `--dias` llega
+como máximo a 280. Cada lectura indica su origen en los campos `fuente` y `credito`.
+Fuente de esos datos: SiAR, Ministerio de Agricultura, Pesca y Alimentación.
+
+SiAR usa otros códigos de estación; la equivalencia está en
+`backend/app/sources/siar.py`. Entre 2021 y el inicio de la primera descarga no hay datos.
 
 El histórico incluye lecturas de una estación (JU62) que no aparece en la lista oficial.
 Esas lecturas se descartan al cargar.
