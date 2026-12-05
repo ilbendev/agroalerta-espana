@@ -94,6 +94,12 @@ La actualización se lanza a mano; la programación automática está pendiente.
 
 React y TypeScript con Vite. Muestra un mapa de las estaciones con su riesgo, los avisos de
 los próximos días y, por estación, la previsión y los datos observados en gráficas y tabla.
+Con una cuenta se pueden guardar estaciones favoritas, fijar umbrales propios y ver solo sus
+avisos.
+
+La sesión se guarda en `sessionStorage`: aguanta una recarga y se borra al cerrar la pestaña.
+A cambio, un fallo de XSS podría leer el token; por eso no se inserta HTML sin escapar
+(React lo escapa por defecto y no se usa `dangerouslySetInnerHTML`).
 
 Para desarrollar, con la API ya arrancada en Docker:
 
