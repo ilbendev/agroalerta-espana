@@ -32,6 +32,7 @@ class LecturaDB(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     estacion_codigo: Mapped[str] = mapped_column(ForeignKey("estaciones.codigo"))
     fecha: Mapped[date]
+    fuente: Mapped[str] = mapped_column(String(10), server_default="carm")
     temp_media: Mapped[float | None]
     temp_max: Mapped[float | None]
     temp_min: Mapped[float | None]
