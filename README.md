@@ -4,7 +4,8 @@ Aplicación web para consultar datos agroclimáticos de la Región de Murcia y r
 alertas de heladas y calor. En desarrollo.
 
 Cada cambio pasa por integración continua (GitHub Actions): tests con PostgreSQL,
-comprobación de migraciones y construcción de la imagen Docker.
+comprobación de migraciones, análisis, tests y compilación del frontend, y construcción de
+las imágenes Docker.
 
 ## Fuentes de datos
 
@@ -45,7 +46,8 @@ docker compose exec api python -m scripts.cargar_historico
 docker compose exec api python -m scripts.actualizar_previsiones
 ```
 
-La documentación de la API queda en http://127.0.0.1:8080/docs
+La web queda en http://127.0.0.1:8081 y la documentación de la API en
+http://127.0.0.1:8080/docs
 
 | Método y ruta | Qué devuelve |
 | --- | --- |
@@ -88,9 +90,28 @@ Previsión: [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0).
 
 La actualización se lanza a mano; la programación automática está pendiente.
 
+## Frontend
+
+React y TypeScript con Vite. Muestra un mapa de las estaciones con su riesgo, los avisos de
+los próximos días y, por estación, la previsión y los datos observados en gráficas y tabla.
+
+Para desarrollar, con la API ya arrancada en Docker:
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Queda en http://localhost:5173. Las peticiones a `/api` se redirigen a la API, tanto en
+desarrollo como en Docker, así que no hace falta configurar CORS. `npm test` pasa los tests.
+
+El mapa usa las teselas de [OpenStreetMap](https://www.openstreetmap.org/copyright), válidas
+para un proyecto con poco tráfico.
+
 ## Tests
 
-Usan el PostgreSQL de Docker, en una base de datos aparte.
+Los del backend usan el PostgreSQL de Docker, en una base de datos aparte.
 
 ```powershell
 docker compose up -d db
