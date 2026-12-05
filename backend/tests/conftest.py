@@ -22,11 +22,9 @@ def engine():
     nombre = f"{settings.postgres_db}_test"
     admin = create_engine(settings.database_url, isolation_level="AUTOCOMMIT")
     with admin.connect() as con:
-        existe = con.scalar(
-            text("SELECT 1 FROM pg_database WHERE datname = :n"), {"n": nombre}
-        )
-        if not existe:
-            con.execute(text(f'CREATE DATABASE "{nombre}"'))
+        # Se crea de cero en cada ejecución: así no arrastra tablas de otra rama.
+        con.execute(text(f'DROP DATABASE IF EXISTS "{nombre}" WITH (FORCE)'))
+        con.execute(text(f'CREATE DATABASE "{nombre}"'))
     admin.dispose()
 
     url = settings.database_url.set(database=nombre)
