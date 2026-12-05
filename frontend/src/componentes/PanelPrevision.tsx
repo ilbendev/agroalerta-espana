@@ -1,11 +1,12 @@
-import type { Prevision } from '../api/tipos'
+import type { Prevision, Umbrales } from '../api/tipos'
 import { useDatos } from '../api/useDatos'
 import { diaCorto, fechaYHora } from '../lib/formato'
+import { rutaPrevision } from '../lib/rutas'
 import { Estado } from './Estado'
 import { GraficasDiferidas } from './GraficasDiferidas'
 
-export function PanelPrevision({ codigo }: { codigo: string }) {
-  const { datos, cargando, error } = useDatos<Prevision>(`/estaciones/${codigo}/prevision`)
+export function PanelPrevision({ codigo, umbrales }: { codigo: string; umbrales?: Umbrales }) {
+  const { datos, cargando, error } = useDatos<Prevision>(rutaPrevision(codigo, umbrales))
   const avisos =
     datos?.dias.flatMap((d) => [
       ...(d.riesgo_helada ? [`❄️ Helada el ${diaCorto(d.fecha)}`] : []),
