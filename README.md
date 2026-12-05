@@ -203,6 +203,11 @@ desarrollo como en Docker, así que no hace falta configurar CORS. `npm test` pa
 El mapa usa las teselas de [OpenStreetMap](https://www.openstreetmap.org/copyright), válidas
 para un proyecto con poco tráfico.
 
+## Publicar en un servidor
+
+`docker-compose.prod.yml` añade HTTPS con Caddy y deja a la vista solo los puertos de la web.
+Pasos en [docs/despliegue.md](docs/despliegue.md).
+
 ## Tests
 
 Los del backend usan el PostgreSQL de Docker, en una base de datos aparte.
