@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { pedir, textoDeError } from './cliente'
 
 interface Respuesta<T> {
   ruta: string
@@ -12,15 +13,10 @@ export function useDatos<T>(ruta: string) {
 
   useEffect(() => {
     const control = new AbortController()
-    fetch(`/api${ruta}`, { signal: control.signal })
-      .then(async (r) => {
-        if (!r.ok) throw new Error(`La API respondió con un error ${r.status}`)
-        setRespuesta({ ruta, datos: (await r.json()) as T })
-      })
+    pedir<T>(ruta, { signal: control.signal })
+      .then((datos) => setRespuesta({ ruta, datos }))
       .catch((e: unknown) => {
-        if (control.signal.aborted) return
-        const error = e instanceof Error ? e.message : 'No se pudo conectar con la API'
-        setRespuesta({ ruta, error })
+        if (!control.signal.aborted) setRespuesta({ ruta, error: textoDeError(e) })
       })
     return () => control.abort()
   }, [ruta])
