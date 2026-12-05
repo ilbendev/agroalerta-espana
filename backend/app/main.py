@@ -6,7 +6,7 @@ from .rutas_prevision import router as prevision
 from .rutas_telegram import router as telegram
 from .rutas_usuarios import router as usuarios
 
-app = FastAPI(title="AgroAlerta Murcia", version="0.5.0")
+app = FastAPI(title="AgroAlerta Murcia", version="0.6.0")
 app.include_router(estaciones)
 app.include_router(prevision)
 app.include_router(auth)

@@ -2,10 +2,12 @@ from datetime import UTC, date, datetime, timedelta
 
 import jwt
 import pytest
+from fastapi.testclient import TestClient
 
 from app.carga import guardar_estaciones, guardar_previsiones
 from app.config import settings
-from app.fechas import hoy
+from app.fechas import hoy, reloj
+from app.limite import MAX_POR_CUENTA, MAX_POR_IP, VENTANA
 from app.main import app
 from app.sources.modelos import Estacion, PrevisionDiaria
 
@@ -133,3 +135,71 @@ def test_mis_riesgos_usan_mis_favoritas_y_mis_umbrales(db, cliente, estaciones):
     assert [e["codigo"] for e in cuerpo["helada"]["estaciones"]] == ["ZZ01"]
     assert cuerpo["helada"]["umbral"] == 5
     assert cuerpo["calor"]["estaciones"] == []
+
+
+@pytest.fixture
+def instante(cliente):
+    """Reloj que solo avanza cuando el test lo mueve."""
+    momento = [datetime(2030, 1, 10, 12, 0, tzinfo=UTC)]
+    app.dependency_overrides[reloj] = lambda: momento[0]
+    return momento
+
+
+def fallar(cliente, veces, email="ana@agroalerta.es"):
+    return [entrar(cliente, email, "otra-clave-distinta").status_code for _ in range(veces)]
+
+
+@pytest.mark.parametrize("email", ["ana@agroalerta.es", "nadie@agroalerta.es"])
+def test_tras_varios_fallos_se_bloquea_exista_o_no_la_cuenta(cliente, instante, email):
+    registrar(cliente)
+
+    assert fallar(cliente, MAX_POR_CUENTA, email) == [401] * MAX_POR_CUENTA
+    # Ni siquiera la contraseña correcta pasa mientras dura el bloqueo.
+    bloqueada = entrar(cliente, email.upper())
+
+    assert bloqueada.status_code == 429
+    assert bloqueada.headers["Retry-After"] == str(int(VENTANA.total_seconds()))
+    assert bloqueada.json()["detail"] == "Demasiados intentos. Vuelve a probar en 15 minutos"
+
+
+def test_el_bloqueo_termina_aunque_se_siga_intentando(cliente, instante):
+    registrar(cliente)
+    fallar(cliente, MAX_POR_CUENTA)
+
+    instante[0] += VENTANA - timedelta(seconds=30)
+    assert entrar(cliente).headers["Retry-After"] == "30"
+    instante[0] += timedelta(seconds=30)
+
+    assert entrar(cliente).status_code == 200
+
+
+def test_un_acierto_reinicia_la_cuenta(cliente, instante):
+    registrar(cliente)
+
+    for _ in range(2):
+        assert fallar(cliente, MAX_POR_CUENTA - 1) == [401] * (MAX_POR_CUENTA - 1)
+        assert entrar(cliente).status_code == 200
+
+
+def test_los_aciertos_no_cuentan(cliente, instante):
+    registrar(cliente)
+
+    assert {entrar(cliente).status_code for _ in range(MAX_POR_IP + 5)} == {200}
+
+
+def test_el_bloqueo_no_afecta_a_otra_ip_ni_a_otra_cuenta(cliente, instante):
+    registrar(cliente)
+    registrar(cliente, "luis@agroalerta.es")
+    fallar(cliente, MAX_POR_CUENTA)
+    otra_ip = TestClient(app, client=("203.0.113.7", 50000))
+
+    assert entrar(otra_ip).status_code == 200
+    assert entrar(cliente, "luis@agroalerta.es").status_code == 200
+
+
+def test_una_ip_que_prueba_muchos_correos_se_bloquea(cliente, instante):
+    registrar(cliente)
+    for n in range(MAX_POR_IP):
+        assert fallar(cliente, 1, f"persona{n}@agroalerta.es") == [401]
+
+    assert entrar(cliente).status_code == 429
