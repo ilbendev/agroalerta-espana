@@ -88,7 +88,41 @@ fondos de valle la helada a ras de suelo puede ser más intensa.
 
 Previsión: [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0).
 
-La actualización se lanza a mano; la programación automática está pendiente.
+## Actualización automática
+
+El servicio `planificador` mantiene los datos al día (hora de Madrid):
+
+| Hora | Tarea |
+| --- | --- |
+| 07:00, 13:00 y 19:00 | Previsión de Open-Meteo y envío de alertas |
+| 09:30 | Datos observados de SiAR, si hay token |
+
+Al arrancar, si la previsión tiene más de 6 horas o faltan datos de SiAR, los descarga sin
+esperar. Solo funciona mientras Docker esté encendido.
+
+## Avisos por Telegram
+
+1. En Telegram, habla con [@BotFather](https://t.me/BotFather), envía `/newbot` y sigue los
+   pasos.
+2. Pon en `.env` el token en `TELEGRAM_BOT_TOKEN` y el nombre de usuario del bot, sin la @,
+   en `TELEGRAM_BOT_USERNAME`. El token da control del bot: no lo compartas.
+3. `docker compose up -d --build`.
+4. En la web, entra en tu cuenta, pulsa **Conectar Telegram**, abre el enlace y pulsa
+   **Iniciar**.
+
+Para no esperar a la siguiente hora:
+
+```powershell
+docker compose exec planificador python -m scripts.enviar_alertas
+```
+
+Decisiones y límites:
+
+- El enlace de conexión lleva un código aleatorio de un solo uso que caduca en 15 minutos.
+- Cada riesgo (usuario, estación, día y tipo) se avisa una vez; no hay recordatorios.
+- Solo se aceptan conversaciones privadas con el bot. `/stop` desconecta.
+- El bot usa *long polling*, así que no hace falta exponer el servidor a internet. Solo
+  puede haber una copia escuchando con el mismo token.
 
 ## Frontend
 

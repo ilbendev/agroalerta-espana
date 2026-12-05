@@ -1,4 +1,5 @@
 import type { Cuenta, DatosCuenta } from '../api/useCuenta'
+import { AvisosTelegram, type AccionesTelegram } from './AvisosTelegram'
 import { FormularioUmbrales } from './FormularioUmbrales'
 import { ResumenRiesgos } from './ResumenRiesgos'
 
@@ -6,9 +7,10 @@ interface Props {
   datos: DatosCuenta
   onGuardarUmbrales: Cuenta['guardarUmbrales']
   onSeleccionar: (codigo: string) => void
+  telegram: AccionesTelegram
 }
 
-export function MiCuenta({ datos, onGuardarUmbrales, onSeleccionar }: Props) {
+export function MiCuenta({ datos, onGuardarUmbrales, onSeleccionar, telegram }: Props) {
   const { usuario, favoritas, riesgos } = datos
 
   return (
@@ -31,6 +33,7 @@ export function MiCuenta({ datos, onGuardarUmbrales, onSeleccionar }: Props) {
           </ul>
         )}
         <FormularioUmbrales inicial={usuario} onGuardar={onGuardarUmbrales} />
+        <AvisosTelegram vinculado={usuario.telegram_vinculado} {...telegram} />
       </div>
 
       {/* Sin favoritas la API devuelve listas vacías: no se confunde con «sin previsión». */}

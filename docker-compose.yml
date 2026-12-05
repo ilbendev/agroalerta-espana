@@ -1,5 +1,14 @@
 name: agroalerta
 
+# Lo que necesitan todos los servicios que usan el backend.
+x-backend: &backend
+  POSTGRES_USER: ${POSTGRES_USER:?falta en .env}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?falta en .env}
+  POSTGRES_DB: ${POSTGRES_DB:?falta en .env}
+  POSTGRES_HOST: db
+  POSTGRES_PORT: 5432
+  JWT_SECRET: ${JWT_SECRET:?falta en .env}
+
 services:
   db:
     image: postgres:18-alpine
@@ -19,20 +28,50 @@ services:
 
   api:
     build: ./backend
+    image: agroalerta-backend
     environment:
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-      POSTGRES_DB: ${POSTGRES_DB}
-      POSTGRES_HOST: db
-      POSTGRES_PORT: 5432
+      <<: *backend
       SIAR_TOKEN: ${SIAR_TOKEN:-}
-      JWT_SECRET: ${JWT_SECRET:?falta en .env}
+      # Solo el nombre del bot: la API no necesita su token.
+      TELEGRAM_BOT_USERNAME: ${TELEGRAM_BOT_USERNAME:-}
     ports:
       - "127.0.0.1:8080:8000"
     volumes:
       - csvdata:/data
     depends_on:
       db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # Descarga la previsión y los datos de SiAR a sus horas y envía las alertas.
+  planificador:
+    image: agroalerta-backend
+    command: ["python", "-m", "scripts.planificador"]
+    environment:
+      <<: *backend
+      SIAR_TOKEN: ${SIAR_TOKEN:-}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+    restart: on-failure
+    # La API aplica las migraciones antes de estar disponible.
+    depends_on:
+      api:
+        condition: service_healthy
+
+  # Atiende los mensajes que llegan al bot de Telegram.
+  bot:
+    image: agroalerta-backend
+    command: ["python", "-m", "scripts.bot"]
+    environment:
+      <<: *backend
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+    restart: on-failure
+    depends_on:
+      api:
         condition: service_healthy
 
   web:
