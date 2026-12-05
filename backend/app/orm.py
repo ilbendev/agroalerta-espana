@@ -59,3 +59,28 @@ class PrevisionDB(Base):
     actualizada_en: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
+
+
+class UsuarioDB(Base):
+    __tablename__ = "usuarios"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    email: Mapped[str] = mapped_column(String(254), unique=True)
+    hash: Mapped[str] = mapped_column(String(255))
+    creado_en: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+    # Vacío significa usar el umbral por defecto.
+    umbral_helada: Mapped[float | None]
+    umbral_calor: Mapped[float | None]
+
+
+class FavoritaDB(Base):
+    __tablename__ = "favoritas"
+
+    usuario_id: Mapped[int] = mapped_column(
+        ForeignKey("usuarios.id", ondelete="CASCADE"), primary_key=True
+    )
+    estacion_codigo: Mapped[str] = mapped_column(
+        ForeignKey("estaciones.codigo"), primary_key=True
+    )
