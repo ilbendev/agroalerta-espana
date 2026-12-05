@@ -77,7 +77,18 @@ Decisiones y límites conocidos:
 - La sesión es un JWT de 60 minutos en la cabecera `Authorization`. No se puede revocar
   antes de que caduque.
 - El registro indica si un correo ya existe.
-- Falta limitar los intentos de inicio de sesión.
+- Inicio de sesión: tras 5 intentos fallidos de una cuenta desde una IP, o 20 desde una IP
+  con cualquier correo, se responde `429` durante un máximo de 15 minutos, con la cabecera
+  `Retry-After`. Se comprueba antes de mirar la contraseña y funciona igual si el correo no
+  existe.
+- El límite va unido a la IP para que nadie pueda bloquear la cuenta de otra persona desde
+  fuera. A cambio, no frena un ataque repartido entre muchas IP contra una sola cuenta.
+- La API solo acepta la IP del cliente que le envía el proxy de la web (`172.30.57.10`).
+  En local, Docker puede mostrar la misma IP para todas las conexiones.
+- La tabla guarda un HMAC de la IP y del correo, no sus valores.
+- El registro no tiene límite todavía.
+- Si ya tenías los contenedores de una versión anterior, la red ha cambiado: arranca una vez
+  con `docker compose up -d --build --force-recreate`. Los datos se conservan.
 
 ## Riesgos
 

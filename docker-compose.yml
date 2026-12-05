@@ -34,6 +34,8 @@ services:
       SIAR_TOKEN: ${SIAR_TOKEN:-}
       # Solo el nombre del bot: la API no necesita su token.
       TELEGRAM_BOT_USERNAME: ${TELEGRAM_BOT_USERNAME:-}
+      # Solo se acepta la IP del cliente que envíe el proxy de la web.
+      FORWARDED_ALLOW_IPS: 172.30.57.10
     ports:
       - "127.0.0.1:8080:8000"
     volumes:
@@ -80,6 +82,18 @@ services:
       - "127.0.0.1:8081:8080"
     depends_on:
       - api
+    networks:
+      default:
+        ipv4_address: 172.30.57.10
+
+# Subred fija para que la web tenga siempre la misma IP.
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.30.57.0/24
+          # Los demás servicios reciben su IP de esta mitad.
+          ip_range: 172.30.57.128/25
 
 volumes:
   pgdata:

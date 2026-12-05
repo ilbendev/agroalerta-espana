@@ -111,3 +111,13 @@ class AlertaEnviadaDB(Base):
     enviada_en: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
+
+
+class IntentoAccesoDB(Base):
+    """Intentos de inicio de sesión dentro de la ventana actual."""
+
+    __tablename__ = "intentos_acceso"
+
+    clave: Mapped[str] = mapped_column(String(64), primary_key=True)
+    intentos: Mapped[int]
+    desde: Mapped[datetime] = mapped_column(DateTime(timezone=True))
