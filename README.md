@@ -7,6 +7,18 @@ Cada cambio pasa por integración continua (GitHub Actions): tests con PostgreSQ
 comprobación de migraciones, análisis, tests y compilación del frontend, y construcción de
 las imágenes Docker.
 
+## Capturas
+
+Tomadas en local el 5 de diciembre de 2026.
+
+![Mapa de estaciones y avisos de heladas y calor](docs/capturas/mapa.png)
+
+![Previsión y datos observados de una estación](docs/capturas/graficas.png)
+
+![Estaciones favoritas, umbrales propios y conexión con Telegram](docs/capturas/cuenta.png)
+
+![Asistente con IA, que funciona con la clave de cada persona](docs/capturas/asistente.png)
+
 ## Fuentes de datos
 
 | Fuente | Uso | Estado |
