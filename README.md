@@ -90,6 +90,37 @@ Decisiones y límites conocidos:
 - Si ya tenías los contenedores de una versión anterior, la red ha cambiado: arranca una vez
   con `docker compose up -d --build --force-recreate`. Los datos se conservan.
 
+## Asistente con IA
+
+En la web, con la sesión iniciada, se puede preguntar en lenguaje normal («¿habrá heladas en
+Cieza esta semana?»). El modelo no responde de memoria: pide los datos mediante herramientas
+que consultan la base de datos (riesgos, estaciones, previsión y lecturas).
+
+Cada persona usa **su propia clave** de la API de Anthropic, que se crea en
+[platform.claude.com](https://platform.claude.com/), y el coste se cobra en su cuenta. El
+proyecto no incluye ninguna clave. Anthropic exige ser mayor de edad.
+
+| Método y ruta | Qué hace |
+| --- | --- |
+| `POST /asistente` | Responde a `pregunta` con el `modelo` elegido. Necesita sesión y la cabecera `X-Clave-Anthropic` |
+
+Decisiones y límites:
+
+- La clave no se guarda ni se registra: pasa por el servidor solo durante la petición. En la
+  web vive en memoria y se pierde al recargar o cerrar sesión.
+- Un despliegue público necesita HTTPS, porque la clave viaja en cada pregunta.
+- El servidor nunca usa una clave propia: sin la cabecera, la petición se rechaza.
+- Las herramientas solo leen, así que una pregunta maliciosa no puede cambiar datos.
+- Al proveedor se envían la pregunta, los datos de las estaciones, las favoritas y los
+  umbrales; no el correo.
+- Cada pregunta es independiente, con un máximo de 500 caracteres y 5 llamadas al modelo.
+- Con Opus y Sonnet, si el modelo rechaza una petición por seguridad, la API puede
+  reintentarla con otro modelo, que se cobra a su precio.
+- Solo funciona con claves de Anthropic.
+- Los tests usan un cliente simulado. **No se ha probado una respuesta real**, solo el
+  rechazo de una clave falsa.
+- No hay límite de preguntas por usuario.
+
 ## Riesgos
 
 Por defecto se avisa de helada con mínimas de 2 °C o menos y de calor con máximas de
