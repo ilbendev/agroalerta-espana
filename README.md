@@ -3,6 +3,9 @@
 Aplicación web para consultar datos agroclimáticos de la Región de Murcia y recibir
 alertas de heladas y calor. En desarrollo.
 
+Cada cambio pasa por integración continua (GitHub Actions): tests con PostgreSQL,
+comprobación de migraciones y construcción de la imagen Docker.
+
 ## Fuentes de datos
 
 | Fuente | Uso | Estado |
