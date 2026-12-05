@@ -1,8 +1,13 @@
 import { useState } from 'react'
+import { useSesion } from './api/sesion'
 import type { Estacion, Riesgos } from './api/tipos'
+import { useCuenta } from './api/useCuenta'
 import { useDatos } from './api/useDatos'
+import { BotonFavorita } from './componentes/BotonFavorita'
 import { Estado } from './componentes/Estado'
+import { FormularioAcceso, type ModoAcceso } from './componentes/FormularioAcceso'
 import { MapaEstaciones } from './componentes/MapaEstaciones'
+import { MiCuenta } from './componentes/MiCuenta'
 import { PanelLecturas } from './componentes/PanelLecturas'
 import { PanelPrevision } from './componentes/PanelPrevision'
 import { ResumenRiesgos } from './componentes/ResumenRiesgos'
@@ -13,6 +18,9 @@ export default function App() {
   const helada = useDatos<Riesgos>('/riesgos?tipo=helada')
   const calor = useDatos<Riesgos>('/riesgos?tipo=calor')
   const [elegida, setElegida] = useState<string | null>(null)
+  const sesion = useSesion()
+  const cuenta = useCuenta(sesion)
+  const [acceso, setAcceso] = useState<ModoAcceso | null>(null)
 
   // Hasta que se elija una, se muestra la primera estación en riesgo.
   const codigo =
@@ -22,6 +30,11 @@ export default function App() {
     estaciones.datos?.[0]?.codigo ??
     null
   const estacion = estaciones.datos?.find((e) => e.codigo === codigo)
+
+  async function enviarAcceso(email: string, contrasena: string) {
+    await (acceso === 'registro' ? sesion.crearCuenta : sesion.entrar)(email, contrasena)
+    setAcceso(null)
+  }
 
   function verEstacion(nueva: string) {
     setElegida(nueva)
@@ -33,9 +46,42 @@ export default function App() {
       <header className="cabecera">
         <h1>AgroAlerta Murcia</h1>
         <p>Datos agroclimáticos y avisos de heladas y calor en la Región de Murcia</p>
+        <nav className="botones">
+          {sesion.token ? (
+            <>
+              <span>{cuenta.datos?.usuario.email}</span>
+              <button type="button" className="boton" onClick={sesion.salir}>
+                Cerrar sesión
+              </button>
+            </>
+          ) : (
+            <>
+              <button type="button" className="boton" onClick={() => setAcceso('entrar')}>
+                Entrar
+              </button>
+              <button type="button" className="boton" onClick={() => setAcceso('registro')}>
+                Crear cuenta
+              </button>
+            </>
+          )}
+        </nav>
       </header>
 
       <main>
+        {sesion.caducada && !acceso && (
+          <p className="aviso error" role="alert">
+            Tu sesión ha caducado. Vuelve a entrar.
+          </p>
+        )}
+        {acceso && !sesion.token && (
+          // La clave vacía el formulario al cambiar entre entrar y crear cuenta.
+          <FormularioAcceso
+            key={acceso}
+            modo={acceso}
+            onEnviar={enviarAcceso}
+            onCancelar={() => setAcceso(null)}
+          />
+        )}
         <Estado cargando={estaciones.cargando} error={estaciones.error} />
         {estaciones.datos && estaciones.datos.length === 0 && (
           <p className="aviso">Todavía no hay estaciones cargadas.</p>
@@ -63,6 +109,22 @@ export default function App() {
               )}
             </div>
 
+            {sesion.token && (
+              <>
+                <p className="nota">El mapa y los avisos generales usan los umbrales por defecto.</p>
+                <Estado cargando={!cuenta.datos && !cuenta.error} error={cuenta.error} />
+                {cuenta.datos && (
+                  <MiCuenta
+                    // Cada cuenta tiene su propio formulario de umbrales.
+                    key={cuenta.datos.usuario.id}
+                    datos={cuenta.datos}
+                    onGuardarUmbrales={cuenta.guardarUmbrales}
+                    onSeleccionar={verEstacion}
+                  />
+                )}
+              </>
+            )}
+
             <section id="detalle">
               <label className="campo">
                 Estación
@@ -79,9 +141,16 @@ export default function App() {
                   <p className="nota">
                     {estacion.paraje}, {estacion.municipio}. Altitud: {estacion.altitud} m.
                   </p>
+                  {cuenta.datos && (
+                    <BotonFavorita
+                      key={`favorita-${estacion.codigo}`}
+                      favorita={cuenta.datos.favoritas.some((f) => f.codigo === estacion.codigo)}
+                      onCambiar={(favorita) => cuenta.marcarFavorita(estacion.codigo, favorita)}
+                    />
+                  )}
                   {/* La clave reinicia los paneles al cambiar de estación. */}
                   <div className="rejilla" key={estacion.codigo}>
-                    <PanelPrevision codigo={estacion.codigo} />
+                    <PanelPrevision codigo={estacion.codigo} umbrales={cuenta.datos?.usuario} />
                     <PanelLecturas codigo={estacion.codigo} />
                   </div>
                 </>

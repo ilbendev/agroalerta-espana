@@ -57,3 +57,20 @@ export interface Riesgos {
   actualizada_en: string | null
   estaciones: EstacionEnRiesgo[]
 }
+
+export interface Umbrales {
+  /** `null` significa usar el valor por defecto. */
+  umbral_helada: number | null
+  umbral_calor: number | null
+}
+
+export interface Usuario extends Umbrales {
+  id: number
+  email: string
+  creado_en: string
+}
+
+export interface MisRiesgos {
+  helada: Riesgos
+  calor: Riesgos
+}

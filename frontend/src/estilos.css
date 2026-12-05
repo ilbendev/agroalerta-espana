@@ -216,3 +216,64 @@ td {
   text-align: left;
   white-space: nowrap;
 }
+
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cabecera .botones {
+  margin-top: 0.5rem;
+}
+
+.cabecera .boton {
+  border-color: #fff;
+  color: #fff;
+}
+
+.boton {
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--texto);
+  font: inherit;
+  cursor: pointer;
+}
+
+.boton.principal {
+  border-color: var(--marca);
+  background: var(--marca);
+  color: #fff;
+}
+
+.boton:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+#detalle > .boton {
+  margin-bottom: 0.75rem;
+}
+
+.formulario .campo input {
+  width: 100%;
+  padding: 0.4rem;
+  font: inherit;
+  font-weight: 400;
+}
+
+form.tarjeta {
+  max-width: 28rem;
+}
+
+.enlace {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
