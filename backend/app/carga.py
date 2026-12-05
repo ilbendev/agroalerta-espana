@@ -5,11 +5,12 @@ Se puede ejecutar varias veces: lo que ya existe no se duplica.
 
 from dataclasses import asdict, dataclass
 
+from sqlalchemy import func
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
-from .orm import EstacionDB, LecturaDB
-from .sources.modelos import Estacion, LecturaDiaria
+from .orm import EstacionDB, LecturaDB, PrevisionDB
+from .sources.modelos import Estacion, LecturaDiaria, PrevisionDiaria
 
 TAMANIO_LOTE = 2000
 
@@ -48,3 +49,25 @@ def guardar_lecturas(session: Session, lecturas: list[LecturaDiaria]) -> Resulta
         )
         insertadas += len(session.execute(sentencia).all())
     return ResultadoCarga(insertadas, sin_estacion)
+
+
+def guardar_previsiones(session: Session, previsiones: list[PrevisionDiaria]) -> int:
+    """A diferencia del histórico, una previsión nueva sustituye a la anterior."""
+    if not previsiones:
+        return 0
+    filas = []
+    for prevision in previsiones:
+        fila = asdict(prevision)
+        fila["estacion_codigo"] = fila.pop("estacion")
+        filas.append(fila)
+
+    sentencia = insert(PrevisionDB).values(filas)
+    columnas = ("temp_min", "temp_max", "precipitacion", "evapotranspiracion")
+    cambios = {c: sentencia.excluded[c] for c in columnas}
+    session.execute(
+        sentencia.on_conflict_do_update(
+            index_elements=["estacion_codigo", "fecha"],
+            set_={**cambios, "actualizada_en": func.now()},
+        )
+    )
+    return len(filas)

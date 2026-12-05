@@ -1,8 +1,8 @@
 """Tablas de la base de datos."""
 
-from datetime import date
+from datetime import date, datetime
 
-from sqlalchemy import ForeignKey, String, UniqueConstraint
+from sqlalchemy import DateTime, ForeignKey, String, UniqueConstraint, func
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -38,3 +38,23 @@ class LecturaDB(Base):
     humedad_media: Mapped[float | None]
     precipitacion: Mapped[float | None]
     evapotranspiracion: Mapped[float | None]
+
+
+class PrevisionDB(Base):
+    """Datos previstos. Van aparte de las lecturas, que son observadas."""
+
+    __tablename__ = "previsiones"
+    __table_args__ = (
+        UniqueConstraint("estacion_codigo", "fecha", name="uq_prevision_estacion_fecha"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    estacion_codigo: Mapped[str] = mapped_column(ForeignKey("estaciones.codigo"))
+    fecha: Mapped[date]
+    temp_min: Mapped[float | None]
+    temp_max: Mapped[float | None]
+    precipitacion: Mapped[float | None]
+    evapotranspiracion: Mapped[float | None]
+    actualizada_en: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
