@@ -26,6 +26,11 @@ class UsuarioOut(BaseModel):
     creado_en: datetime
     umbral_helada: float | None
     umbral_calor: float | None
+    telegram_vinculado: bool
+
+
+class EnlaceTelegramOut(BaseModel):
+    enlace: str
 
 
 class TokenOut(BaseModel):

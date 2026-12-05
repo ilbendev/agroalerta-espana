@@ -2,7 +2,7 @@
 
 from datetime import date, datetime
 
-from sqlalchemy import DateTime, ForeignKey, String, UniqueConstraint, func
+from sqlalchemy import BigInteger, DateTime, ForeignKey, String, UniqueConstraint, func
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -63,6 +63,7 @@ class PrevisionDB(Base):
 
 class UsuarioDB(Base):
     __tablename__ = "usuarios"
+    __table_args__ = (UniqueConstraint("telegram_codigo", name="uq_usuario_telegram_codigo"),)
 
     id: Mapped[int] = mapped_column(primary_key=True)
     email: Mapped[str] = mapped_column(String(254), unique=True)
@@ -73,6 +74,14 @@ class UsuarioDB(Base):
     # Vacío significa usar el umbral por defecto.
     umbral_helada: Mapped[float | None]
     umbral_calor: Mapped[float | None]
+    # Los identificadores de Telegram no caben en 32 bits.
+    telegram_chat_id: Mapped[int | None] = mapped_column(BigInteger)
+    telegram_codigo: Mapped[str | None] = mapped_column(String(64))
+    telegram_codigo_caduca: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+    @property
+    def telegram_vinculado(self) -> bool:
+        return self.telegram_chat_id is not None
 
 
 class FavoritaDB(Base):
@@ -83,4 +92,22 @@ class FavoritaDB(Base):
     )
     estacion_codigo: Mapped[str] = mapped_column(
         ForeignKey("estaciones.codigo"), primary_key=True
+    )
+
+
+class AlertaEnviadaDB(Base):
+    """Evita avisar dos veces del mismo riesgo."""
+
+    __tablename__ = "alertas_enviadas"
+
+    usuario_id: Mapped[int] = mapped_column(
+        ForeignKey("usuarios.id", ondelete="CASCADE"), primary_key=True
+    )
+    estacion_codigo: Mapped[str] = mapped_column(
+        ForeignKey("estaciones.codigo"), primary_key=True
+    )
+    fecha: Mapped[date] = mapped_column(primary_key=True)
+    tipo: Mapped[str] = mapped_column(String(10), primary_key=True)
+    enviada_en: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
     )

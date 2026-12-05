@@ -19,6 +19,9 @@ class Settings(BaseSettings):
     postgres_port: int = 5433
     # Opcional: sin token la aplicación funciona, solo no descarga de SiAR.
     siar_token: str | None = None
+    # Avisos por Telegram, opcionales. La API solo necesita el nombre del bot.
+    telegram_bot_token: str | None = None
+    telegram_bot_username: str | None = None
     # Firma las sesiones. Sin valor por defecto a propósito.
     jwt_secret: str = Field(min_length=32)
 
