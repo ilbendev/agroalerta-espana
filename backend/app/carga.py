@@ -71,3 +71,31 @@ def guardar_previsiones(session: Session, previsiones: list[PrevisionDiaria]) ->
         )
     )
     return len(filas)
+
+
+def guardar_lecturas_siar(session: Session, lecturas: list[LecturaDiaria]) -> int:
+    """Inserta o corrige lecturas de SiAR. Las del histórico no se tocan."""
+    if not lecturas:
+        return 0
+    filas = []
+    for lectura in lecturas:
+        fila = asdict(lectura)
+        fila["estacion_codigo"] = fila.pop("estacion")
+        fila["fuente"] = "siar"
+        filas.append(fila)
+
+    sentencia = insert(LecturaDB).values(filas)
+    columnas = (
+        "temp_media",
+        "temp_max",
+        "temp_min",
+        "humedad_media",
+        "precipitacion",
+        "evapotranspiracion",
+    )
+    sentencia = sentencia.on_conflict_do_update(
+        index_elements=["estacion_codigo", "fecha"],
+        set_={c: sentencia.excluded[c] for c in columnas},
+        where=LecturaDB.fuente == "siar",
+    ).returning(LecturaDB.id)
+    return len(session.execute(sentencia).all())

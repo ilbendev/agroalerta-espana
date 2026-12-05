@@ -2,9 +2,15 @@
 
 from datetime import date, datetime
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, computed_field
 
 from .riesgos import TipoRiesgo
+from .sources import siar
+
+CREDITOS = {
+    "carm": "IMIDA, datos abiertos de la Región de Murcia",
+    "siar": siar.ATRIBUCION,
+}
 
 
 class EstacionOut(BaseModel):
@@ -23,12 +29,18 @@ class LecturaOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     fecha: date
+    fuente: str
     temp_media: float | None
     temp_max: float | None
     temp_min: float | None
     humedad_media: float | None
     precipitacion: float | None
     evapotranspiracion: float | None
+
+    @computed_field
+    @property
+    def credito(self) -> str:
+        return CREDITOS[self.fuente]
 
 
 class DiaPrevisto(BaseModel):

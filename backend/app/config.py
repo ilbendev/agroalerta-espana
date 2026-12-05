@@ -16,6 +16,8 @@ class Settings(BaseSettings):
     postgres_db: str
     postgres_host: str = "127.0.0.1"
     postgres_port: int = 5433
+    # Opcional: sin token la aplicación funciona, solo no descarga de SiAR.
+    siar_token: str | None = None
 
     @property
     def database_url(self) -> URL:
