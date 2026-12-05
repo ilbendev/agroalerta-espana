@@ -68,6 +68,7 @@ export interface Usuario extends Umbrales {
   id: number
   email: string
   creado_en: string
+  telegram_vinculado: boolean
 }
 
 export interface MisRiesgos {

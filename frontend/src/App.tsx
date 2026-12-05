@@ -120,6 +120,7 @@ export default function App() {
                     datos={cuenta.datos}
                     onGuardarUmbrales={cuenta.guardarUmbrales}
                     onSeleccionar={verEstacion}
+                    telegram={cuenta.telegram}
                   />
                 )}
               </>

@@ -54,9 +54,33 @@ export function useCuenta({ token, pedirConSesion }: Sesion) {
     [pedirConSesion],
   )
 
+  const refrescar = useCallback(() => setVersion((v) => v + 1), [])
+
+  const crearEnlaceTelegram = useCallback(async () => {
+    const { enlace } = await pedirConSesion<{ enlace: string }>('/usuarios/me/telegram', {
+      method: 'POST',
+    })
+    return enlace
+  }, [pedirConSesion])
+
+  const desvincularTelegram = useCallback(async () => {
+    await pedirConSesion('/usuarios/me/telegram', { method: 'DELETE' })
+    refrescar()
+  }, [pedirConSesion, refrescar])
+
   // Nunca se enseñan datos de una sesión distinta de la actual.
   const actual = token && carga?.token === token ? carga : undefined
-  return { datos: actual?.datos, error: actual?.error, marcarFavorita, guardarUmbrales }
+  return {
+    datos: actual?.datos,
+    error: actual?.error,
+    marcarFavorita,
+    guardarUmbrales,
+    telegram: {
+      crearEnlace: crearEnlaceTelegram,
+      desvincular: desvincularTelegram,
+      refrescar,
+    },
+  }
 }
 
 export type Cuenta = ReturnType<typeof useCuenta>
