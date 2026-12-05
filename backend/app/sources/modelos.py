@@ -25,3 +25,13 @@ class LecturaDiaria:
     humedad_media: float | None
     precipitacion: float | None
     evapotranspiracion: float | None
+
+
+@dataclass(frozen=True)
+class PrevisionDiaria:
+    estacion: str
+    fecha: date
+    temp_min: float | None
+    temp_max: float | None
+    precipitacion: float | None
+    evapotranspiracion: float | None
