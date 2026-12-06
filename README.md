@@ -3,6 +3,12 @@
 Aplicación web para consultar datos agroclimáticos de la Región de Murcia y recibir
 alertas de heladas y calor. En desarrollo.
 
+**Prueba la web:** https://agroalerta-murcia.spaincentral.cloudapp.azure.com
+
+Está en una máquina pequeña de Azure con crédito de estudiante, así que puede no estar
+siempre disponible. El asistente con IA pide la clave de cada persona; la web no gasta
+ninguna del autor.
+
 Cada cambio pasa por integración continua (GitHub Actions): tests con PostgreSQL,
 comprobación de migraciones, análisis, tests y compilación del frontend, y construcción de
 las imágenes Docker.
