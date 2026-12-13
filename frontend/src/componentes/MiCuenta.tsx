@@ -32,8 +32,10 @@ export function MiCuenta({ datos, onGuardarUmbrales, onSeleccionar, telegram }: 
             ))}
           </ul>
         )}
-        <FormularioUmbrales inicial={usuario} onGuardar={onGuardarUmbrales} />
-        <AvisosTelegram vinculado={usuario.telegram_vinculado} {...telegram} />
+        <div className="ajustes-cuenta">
+          <FormularioUmbrales inicial={usuario} onGuardar={onGuardarUmbrales} />
+          <AvisosTelegram vinculado={usuario.telegram_vinculado} {...telegram} />
+        </div>
       </div>
 
       {/* Sin favoritas la API devuelve listas vacías: no se confunde con «sin previsión». */}

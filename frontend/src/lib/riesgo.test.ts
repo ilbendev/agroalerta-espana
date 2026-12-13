@@ -9,7 +9,7 @@ const riesgos = (tipo: TipoRiesgo, ...codigos: string[]): Riesgos => ({
   hasta: '2026-12-11',
   fuente: 'prueba',
   actualizada_en: null,
-  estaciones: codigos.map((codigo) => ({ codigo, paraje: '', municipio: '', dias: [] })),
+  estaciones: codigos.map((codigo) => ({ codigo, paraje: '', municipio: '', provincia: 'Murcia', dias: [] })),
 })
 
 test('combina los riesgos de helada y de calor', () => {

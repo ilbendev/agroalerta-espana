@@ -26,7 +26,7 @@ export const medida = (valor: number | null | undefined, unidad: string) =>
   // Espacio de no separación: el número y su unidad no se parten en dos líneas.
   valor === null || valor === undefined ? 'sin dato' : `${numero.format(valor)}\u00a0${unidad}`
 
-/** Hoy en Murcia, como AAAA-MM-DD. */
+/** Hoy en la península, como AAAA-MM-DD. */
 export const hoyEnMadrid = (ahora = new Date()) =>
   new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Madrid' }).format(ahora)
 

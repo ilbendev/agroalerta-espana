@@ -15,6 +15,7 @@ export function AvisosTelegram({ vinculado, crearEnlace, desvincular, refrescar 
   const [enlace, setEnlace] = useState<string>()
   const [error, setError] = useState<string>()
   const [enviando, setEnviando] = useState(false)
+  const [comprobado, setComprobado] = useState(false)
 
   async function intentar(accion: () => Promise<void>) {
     setEnviando(true)
@@ -56,9 +57,22 @@ export function AvisosTelegram({ vinculado, crearEnlace, desvincular, refrescar 
             </a>{' '}
             y pulsar «Iniciar». El enlace vale 15 minutos y una sola vez.
           </p>
-          <button type="button" className="boton" onClick={refrescar}>
+          <button
+            type="button"
+            className="boton"
+            onClick={() => {
+              setComprobado(true)
+              refrescar()
+            }}
+          >
             Ya lo he hecho
           </button>
+          {comprobado && (
+            <p className="nota" role="status">
+              Todavía no consta la conexión. Comprueba que has pulsado «Iniciar» en Telegram, espera
+              unos segundos y vuelve a probar.
+            </p>
+          )}
         </div>
       ) : (
         <button
@@ -66,7 +80,12 @@ export function AvisosTelegram({ vinculado, crearEnlace, desvincular, refrescar 
           type="button"
           className="boton"
           disabled={enviando}
-          onClick={() => intentar(async () => setEnlace(await crearEnlace()))}
+          onClick={() =>
+            intentar(async () => {
+              setComprobado(false)
+              setEnlace(await crearEnlace())
+            })
+          }
         >
           Conectar Telegram
         </button>

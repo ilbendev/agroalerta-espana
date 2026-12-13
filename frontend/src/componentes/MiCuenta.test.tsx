@@ -81,4 +81,6 @@ test('al conectar Telegram enseña el enlace que da la API', async () => {
   expect(enlace.getAttribute('href')).toBe('https://t.me/bot_de_prueba?start=abc')
   fireEvent.click(screen.getByRole('button', { name: 'Ya lo he hecho' }))
   expect(telegram.refrescar).toHaveBeenCalled()
+  // Si la cuenta sigue sin vincular, se dice en vez de no hacer nada.
+  expect(screen.getByText(/Todavía no consta la conexión/)).toBeTruthy()
 })

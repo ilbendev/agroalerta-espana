@@ -5,6 +5,7 @@ export interface Estacion {
   red: string
   paraje: string
   municipio: string
+  provincia: string
   latitud: number
   longitud: number
   altitud: number
@@ -45,6 +46,7 @@ export interface EstacionEnRiesgo {
   codigo: string
   paraje: string
   municipio: string
+  provincia: string
   dias: { fecha: string; temperatura: number }[]
 }
 

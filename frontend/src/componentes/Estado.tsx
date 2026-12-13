@@ -7,5 +7,5 @@ export function Estado({ cargando, error }: { cargando?: boolean; error?: string
       </p>
     )
   }
-  return cargando ? <p className="aviso">Cargando…</p> : null
+  return cargando ? <p className="aviso cargando">Cargando…</p> : null
 }

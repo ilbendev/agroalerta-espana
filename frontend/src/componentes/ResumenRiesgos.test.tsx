@@ -16,7 +16,7 @@ const base: Riesgos = {
     {
       codigo: 'CI52',
       paraje: 'Rotas',
-      municipio: 'Calasparra',
+      municipio: 'Calasparra', provincia: 'Murcia',
       dias: [{ fecha: '2026-12-10', temperatura: 0.6 }],
     },
   ],

@@ -20,6 +20,7 @@ const estacion = {
   red: 'SIAM',
   paraje: 'Barranda',
   municipio: 'Caravaca',
+  provincia: 'Murcia',
   latitud: 38,
   longitud: -2,
   altitud: 800,
@@ -61,4 +62,37 @@ test('al cerrar sesión desaparece todo lo de la cuenta', async () => {
   expect(screen.queryByRole('button', { name: /favoritas/ })).toBeNull()
   expect(screen.queryByText('Mis estaciones')).toBeNull()
   expect(screen.queryByText('ana@agroalerta.es')).toBeNull()
+})
+
+test('crear cuenta abre su propia página y se puede volver', async () => {
+  sessionStorage.clear()
+  render(<App />)
+
+  fireEvent.click(screen.getByRole('button', { name: 'Crear cuenta' }))
+  expect(window.location.pathname).toBe('/registro')
+  expect(screen.getByLabelText('Repite la contraseña')).toBeTruthy()
+
+  fireEvent.click(screen.getByRole('link', { name: '← Volver al mapa' }))
+  expect(window.location.pathname).toBe('/')
+  expect(screen.queryByLabelText('Repite la contraseña')).toBeNull()
+})
+
+test('al elegir provincia se piden sus avisos y solo se ven sus estaciones', async () => {
+  sessionStorage.clear()
+  const pedidas: string[] = []
+  const teruel = { ...estacion, codigo: 'S-TE1', paraje: 'Calamocha', provincia: 'Teruel' }
+  vi.stubGlobal('fetch', async (ruta: string) => {
+    pedidas.push(ruta)
+    if (ruta === '/api/estaciones') return Response.json([estacion, teruel])
+    if (ruta.endsWith('/prevision')) return Response.json(respuestas['/api/estaciones/CA12/prevision'])
+    return Response.json(ruta.startsWith('/api/riesgos') ? riesgos : [])
+  })
+  render(<App />)
+
+  fireEvent.change(await screen.findByLabelText('Provincia'), { target: { value: 'Teruel' } })
+
+  await waitFor(() => expect(pedidas).toContain('/api/riesgos?tipo=helada&provincia=Teruel'))
+  expect(screen.getByRole('option', { name: /Calamocha/ })).toBeTruthy()
+  expect(screen.queryByRole('option', { name: /Barranda/ })).toBeNull()
+  localStorage.clear()
 })
