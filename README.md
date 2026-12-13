@@ -1,12 +1,14 @@
-# AgroAlerta Murcia
+# AgroAlerta España
 
-Aplicación web para consultar datos agroclimáticos de la Región de Murcia y recibir
-alertas de heladas y calor. En desarrollo.
+Aplicación web para consultar datos agroclimáticos de toda España y recibir alertas de
+heladas y calor. Cubre las 52 provincias con unas 540 estaciones, con selector por provincia.
+
+> **In English:** a web app for agroclimatic data and frost/heat alerts across Spain (about 540 stations in all 52 provinces). FastAPI and PostgreSQL backend, React and TypeScript frontend, user accounts, Telegram alerts and an optional AI assistant that works with eight AI providers. Runs with Docker, tested in CI and deployed on Azure with HTTPS.
 
 **Prueba la web:** https://agroalerta-murcia.spaincentral.cloudapp.azure.com
 
 Está en una máquina pequeña de Azure con crédito de estudiante, así que puede no estar
-siempre disponible. El asistente con IA pide la clave de cada persona; la web no gasta
+siempre disponible. El asistente con IA pide la clave de cada persona (de varios proveedores); la web no gasta
 ninguna del autor.
 
 Cada cambio pasa por integración continua (GitHub Actions): tests con PostgreSQL,
@@ -15,7 +17,9 @@ las imágenes Docker.
 
 ## Capturas
 
-Tomadas en local el 5 de diciembre de 2026.
+Tomadas en local el 13 de diciembre de 2026.
+
+![Portada con las cifras de toda España](docs/capturas/portada.png)
 
 ![Mapa de estaciones y avisos de heladas y calor](docs/capturas/mapa.png)
 
@@ -25,13 +29,19 @@ Tomadas en local el 5 de diciembre de 2026.
 
 ![Asistente con IA, que funciona con la clave de cada persona](docs/capturas/asistente.png)
 
+![Página para crear la cuenta](docs/capturas/registro.png)
+
 ## Fuentes de datos
 
 | Fuente | Uso | Estado |
 | --- | --- | --- |
-| [Datos abiertos de la Región de Murcia](https://datosabiertos.regiondemurcia.es/) (IMIDA) | Histórico diario 2018-2020 y estaciones | Implementado |
-| [Open-Meteo](https://open-meteo.com/) (CC BY 4.0, uso no comercial) | Previsión para las alertas | Implementado |
-| [SiAR](https://www.siar.es/) (Ministerio de Agricultura) | Datos observados recientes de 32 estaciones | Implementado (necesita token) |
+| [Datos abiertos de la Región de Murcia](https://datosabiertos.regiondemurcia.es/) (IMIDA) | Estaciones de Murcia e histórico diario 2018-2020 | Implementado |
+| [Open-Meteo](https://open-meteo.com/) (CC BY 4.0, uso no comercial) | Previsión para las alertas, en toda España | Implementado |
+| [SiAR](https://www.siar.es/) (Ministerio de Agricultura) | Estaciones de toda España y datos observados recientes | Implementado (los datos necesitan token) |
+
+SiAR no tiene estaciones en Cataluña, País Vasco, Cantabria, Asturias, La Rioja, Ourense,
+Pontevedra, Ceuta ni Melilla. En esas provincias hay un punto en la capital **solo con
+previsión**, y la web lo indica.
 
 Las alertas se basan en previsiones, no en mediciones.
 
@@ -44,12 +54,14 @@ Hay que darse de alta en la API desde [SiAR](https://www.siar.es/) y poner el to
 docker compose exec api python -m scripts.actualizar_siar
 ```
 
-SiAR limita las descargas a 100 registros por minuto, así que la primera carga (30 días)
-tarda unos 10 minutos. También admite 10.000 registros al día, por eso `--dias` llega
-como máximo a 280. Cada lectura indica su origen en los campos `fuente` y `credito`.
+SiAR limita las descargas a 100 registros por minuto y 10.000 al día. Con unas 500
+estaciones, la primera carga (7 días) tarda algo más de media hora, y cada actualización
+diaria unos 10 minutos. Además, falla si se piden muchas estaciones a la vez, así que se
+piden de 40 en 40. Cada lectura indica su origen en los campos `fuente` y `credito`.
 Fuente de esos datos: SiAR, Ministerio de Agricultura, Pesca y Alimentación.
 
-SiAR usa otros códigos de estación; la equivalencia está en
+Fuera de Murcia se usan los códigos de SiAR con el prefijo `S-`. En Murcia los códigos son
+distintos; la equivalencia está en
 `backend/app/sources/siar.py`. Entre 2021 y el inicio de la primera descarga no hay datos.
 
 El histórico incluye lecturas de una estación (JU62) que no aparece en la lista oficial.
@@ -73,7 +85,7 @@ http://127.0.0.1:8080/docs
 | `GET /estaciones/{codigo}` | Una estación |
 | `GET /estaciones/{codigo}/lecturas?desde=&hasta=&limite=` | Sus lecturas diarias (sin `desde`, las más recientes) |
 | `GET /estaciones/{codigo}/prevision` | Previsión desde hoy, con riesgos |
-| `GET /riesgos?tipo=helada&dias=7` | Estaciones con riesgo (`helada` o `calor`) |
+| `GET /riesgos?tipo=helada&dias=7&provincia=Teruel` | Estaciones con riesgo (`helada` o `calor`); la provincia es opcional |
 
 ## Cuentas
 
@@ -114,29 +126,35 @@ En la web, con la sesión iniciada, se puede preguntar en lenguaje normal («¿h
 Cieza esta semana?»). El modelo no responde de memoria: pide los datos mediante herramientas
 que consultan la base de datos (riesgos, estaciones, previsión y lecturas).
 
-Cada persona usa **su propia clave** de la API de Anthropic, que se crea en
-[platform.claude.com](https://platform.claude.com/), y el coste se cobra en su cuenta. El
-proyecto no incluye ninguna clave. Anthropic exige ser mayor de edad.
+Cada persona elige **el proveedor y usa su propia clave**: Anthropic, OpenAI, Google Gemini,
+Mistral, Groq, OpenRouter, DeepSeek o xAI. El coste, si lo hay, se cobra en su cuenta. El
+proyecto no incluye ninguna clave.
 
 | Método y ruta | Qué hace |
 | --- | --- |
-| `POST /asistente` | Responde a `pregunta` con el `modelo` elegido. Necesita sesión y la cabecera `X-Clave-Anthropic` |
+| `POST /asistente` | Responde a `pregunta` con el `proveedor` y `modelo` elegidos. Necesita sesión y la cabecera `X-Clave-IA` |
+| `POST /asistente/modelos` | Modelos que ofrece el `proveedor` a esa clave |
 
 Decisiones y límites:
 
+- Anthropic se usa con su biblioteca oficial. Los demás comparten el formato de la API de
+  OpenAI, así que un solo conector sirve para todos (`backend/app/proveedores.py`).
+- Las direcciones de los proveedores son fijas: no se puede escribir una propia, para que el
+  servidor no pueda usarse para llamar a su red interna (SSRF). Tampoco se siguen
+  redirecciones.
 - La clave no se guarda ni se registra: pasa por el servidor solo durante la petición. En la
-  web vive en memoria y se pierde al recargar o cerrar sesión.
+  web vive en memoria y se borra al recargar, al cerrar sesión o al cambiar de proveedor.
 - Un despliegue público necesita HTTPS, porque la clave viaja en cada pregunta.
 - El servidor nunca usa una clave propia: sin la cabecera, la petición se rechaza.
 - Las herramientas solo leen, así que una pregunta maliciosa no puede cambiar datos.
 - Al proveedor se envían la pregunta, los datos de las estaciones, las favoritas y los
   umbrales; no el correo.
 - Cada pregunta es independiente, con un máximo de 500 caracteres y 5 llamadas al modelo.
-- Con Opus y Sonnet, si el modelo rechaza una petición por seguridad, la API puede
+- Fuera de Anthropic hay que elegir un modelo que admita herramientas (*tool calling*).
+- Con Claude Opus y Sonnet, si el modelo rechaza una petición por seguridad, la API puede
   reintentarla con otro modelo, que se cobra a su precio.
-- Solo funciona con claves de Anthropic.
-- Los tests usan un cliente simulado. **No se ha probado una respuesta real**, solo el
-  rechazo de una clave falsa.
+- Los tests simulan las respuestas. **No se ha probado una respuesta real** de ningún
+  proveedor, solo el rechazo de una clave falsa.
 - No hay límite de preguntas por usuario.
 
 ## Riesgos
@@ -162,6 +180,10 @@ esperar. Solo funciona mientras Docker esté encendido.
 
 ## Avisos por Telegram
 
+<img src="docs/capturas/telegram.jpg" alt="Chat con el bot: conexión y aviso de helada con las temperaturas previstas" width="320">
+
+Prueba real del bot el 13 de diciembre de 2026: conexión y aviso de helada.
+
 1. En Telegram, habla con [@BotFather](https://t.me/BotFather), envía `/newbot` y sigue los
    pasos.
 2. Pon en `.env` el token en `TELEGRAM_BOT_TOKEN` y el nombre de usuario del bot, sin la @,
@@ -186,8 +208,8 @@ Decisiones y límites:
 
 ## Frontend
 
-React y TypeScript con Vite. Muestra un mapa de las estaciones con su riesgo, los avisos de
-los próximos días y, por estación, la previsión y los datos observados en gráficas y tabla.
+React y TypeScript con Vite. Muestra un mapa de las estaciones con su riesgo, un selector de
+provincia, los avisos de los próximos días y, por estación, la previsión y los datos observados en gráficas y tabla.
 Con una cuenta se pueden guardar estaciones favoritas, fijar umbrales propios y ver solo sus
 avisos.
 
@@ -225,3 +247,11 @@ python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements-dev.txt
 .venv\Scripts\python -m pytest
 ```
+
+## Autor
+
+**Ilyas Benbraitit Karim**, estudiante de Desarrollo de Aplicaciones Web (2º DAW). Busco empresa para hacer las prácticas.
+
+- GitHub: [@Ilyas212121](https://github.com/Ilyas212121)
+
+Proyecto desarrollado con ayuda de herramientas de inteligencia artificial.

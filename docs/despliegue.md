@@ -24,8 +24,8 @@ sudo usermod -aG docker $USER   # y volver a entrar
 ## Configurar y arrancar
 
 ```bash
-git clone https://github.com/IlyasBra/agroalerta-murcia.git
-cd agroalerta-murcia
+git clone https://github.com/Ilyas212121/agroalerta-espana.git
+cd agroalerta-espana
 cp .env.example .env
 chmod 600 .env
 nano .env
@@ -53,6 +53,7 @@ docker compose exec api python -m scripts.actualizar_siar   # solo con SIAR_TOKE
 
 ```bash
 git pull && docker compose up -d --build
+docker compose exec api python -m scripts.cargar_historico   # añade estaciones nuevas
 sudo apt-get update && sudo apt-get upgrade
 ```
 
