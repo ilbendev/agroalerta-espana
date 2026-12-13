@@ -252,6 +252,6 @@ python -m venv .venv
 
 **Ilyas Benbraitit Karim**, estudiante de Desarrollo de Aplicaciones Web (2º DAW). Busco empresa para hacer las prácticas.
 
-- GitHub: [@Ilyas212121](https://github.com/Ilyas212121)
+- GitHub: [@ilbendev](https://github.com/ilbendev)
 
 Proyecto desarrollado con ayuda de herramientas de inteligencia artificial.

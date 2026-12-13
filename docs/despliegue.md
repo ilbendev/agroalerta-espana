@@ -24,7 +24,7 @@ sudo usermod -aG docker $USER   # y volver a entrar
 ## Configurar y arrancar
 
 ```bash
-git clone https://github.com/Ilyas212121/agroalerta-espana.git
+git clone https://github.com/ilbendev/agroalerta-espana.git
 cd agroalerta-espana
 cp .env.example .env
 chmod 600 .env

@@ -268,7 +268,7 @@ export default function App() {
               <p>
                 Proyecto personal, desarrollado con ayuda de IA ·{' '}
                 <a
-                  href="https://github.com/Ilyas212121/agroalerta-espana"
+                  href="https://github.com/ilbendev/agroalerta-espana"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
