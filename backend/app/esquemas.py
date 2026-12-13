@@ -20,6 +20,7 @@ class EstacionOut(BaseModel):
     red: str
     paraje: str
     municipio: str
+    provincia: str
     latitud: float
     longitud: float
     altitud: int
@@ -69,6 +70,7 @@ class EstacionEnRiesgo(BaseModel):
     codigo: str
     paraje: str
     municipio: str
+    provincia: str
     dias: list[DiaEnRiesgo]
 
 

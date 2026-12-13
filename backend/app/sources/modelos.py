@@ -13,6 +13,7 @@ class Estacion:
     latitud: float
     longitud: float
     altitud: int
+    provincia: str = "Murcia"
 
 
 @dataclass(frozen=True)

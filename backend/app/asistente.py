@@ -32,6 +32,8 @@ MAX_VUELTAS = 5
 # Tope de gasto por respuesta; incluye el razonamiento del modelo.
 MAX_TOKENS = 8000
 MAX_DIAS_LECTURAS = 31
+# Con toda España, devolver todo saldría muy caro a quien paga la clave.
+MAX_ESTACIONES = 40
 # Pasado este tiempo no se hacen más llamadas; el proxy corta a los 300 segundos.
 PLAZO = 190
 
@@ -73,12 +75,16 @@ HERRAMIENTAS = [
                 "description": "Temperatura en °C. null usa el umbral de la persona.",
             },
             "solo_favoritas": {"type": "boolean"},
+            "provincia": {
+                "anyOf": [{"type": "string"}, {"type": "null"}],
+                "description": "Nombre de la provincia, como Murcia. null es toda España.",
+            },
         },
     ),
     _herramienta(
         "buscar_estaciones",
-        "Busca estaciones por municipio, paraje o código y devuelve sus códigos. "
-        "Con texto vacío las devuelve todas.",
+        "Busca estaciones por provincia, municipio, paraje o código y devuelve sus "
+        f"códigos. Devuelve como mucho {MAX_ESTACIONES}: concreta la búsqueda.",
         {"texto": {"type": "string"}},
     ),
     _herramienta(
@@ -121,24 +127,30 @@ def ejecutar(
     if nombre == "buscar_riesgos":
         tipo = TipoRiesgo(datos["tipo"])
         es_helada = tipo is TipoRiesgo.helada
-        umbral = datos["umbral"]
+        umbral = datos.get("umbral")
         if umbral is None:
             umbral = helada if es_helada else calor
         minimo, maximo = (-20, 15) if es_helada else (20, 55)
         if not minimo <= umbral <= maximo:
             raise ValueError(f"El umbral debe estar entre {minimo} y {maximo}")
-        codigos = _favoritas(db, usuario) if datos["solo_favoritas"] else None
-        return buscar_riesgos(db, tipo, umbral, dia, DIAS, codigos).model_dump_json()
+        codigos = _favoritas(db, usuario) if datos.get("solo_favoritas", False) else None
+        riesgos = buscar_riesgos(
+            db, tipo, umbral, dia, DIAS, codigos, datos.get("provincia")
+        ).model_dump(mode="json")
+        total = len(riesgos["estaciones"])
+        riesgos["estaciones"] = riesgos["estaciones"][:MAX_ESTACIONES]
+        return json.dumps({**riesgos, "total_estaciones": total}, ensure_ascii=False)
 
     if nombre == "buscar_estaciones":
-        buscado = _sin_tildes(datos["texto"].strip())
+        buscado = _sin_tildes(datos.get("texto", "").strip())
         estaciones = db.scalars(select(EstacionDB).order_by(EstacionDB.codigo))
         return json.dumps(
             [
                 EstacionOut.model_validate(e).model_dump()
                 for e in estaciones
-                if buscado in _sin_tildes(f"{e.codigo} {e.municipio} {e.paraje}")
-            ],
+                if buscado
+                in _sin_tildes(f"{e.codigo} {e.provincia} {e.municipio} {e.paraje}")
+            ][:MAX_ESTACIONES],
             ensure_ascii=False,
         )
 
@@ -149,7 +161,7 @@ def ejecutar(
             raise ValueError("No existe ninguna estación con ese código") from None
         if nombre == "ver_prevision":
             return ver_prevision(estacion, db, dia, helada, calor).model_dump_json()
-        dias = max(1, min(datos["dias"], MAX_DIAS_LECTURAS))
+        dias = max(1, min(datos.get("dias", 7), MAX_DIAS_LECTURAS))
         lecturas = listar_lecturas(estacion, db, None, None, dias)
         return json.dumps(
             [LecturaOut.model_validate(x).model_dump(mode="json") for x in lecturas]
@@ -163,13 +175,13 @@ def _instrucciones(db: Session, usuario: UsuarioDB, dia: date) -> str:
     favoritas = ", ".join(_favoritas(db, usuario)) or "ninguna"
     # No se envía el correo ni ningún otro dato personal.
     return (
-        "Eres el asistente de AgroAlerta Murcia, una aplicación de datos agroclimáticos "
-        "de la Región de Murcia. Responde en español, de forma breve y en texto sin "
-        "formato Markdown.\n"
+        "Eres el asistente de AgroAlerta España, una aplicación de datos agroclimáticos "
+        "de España. Responde en español, de forma breve y en texto sin formato "
+        "Markdown.\n"
         "Usa las herramientas para obtener los datos y no inventes cifras. Si los datos "
         "no bastan para contestar, dilo. Distingue lo observado de lo previsto. Los "
         "avisos son orientativos y no son consejo agronómico.\n"
-        f"Hoy es {dia.isoformat()} en Murcia.\n"
+        f"Hoy es {dia.isoformat()} en España.\n"
         f"Estaciones favoritas de la persona: {favoritas}.\n"
         f"Sus umbrales: helada {helada} °C o menos; calor {calor} °C o más."
     )
@@ -233,5 +245,96 @@ def preguntar(
         # El contenido del modelo se devuelve tal cual, incluido el razonamiento.
         mensajes.append({"role": "assistant", "content": respuesta.content})
         mensajes.append({"role": "user", "content": resultados})
+
+    raise ErrorAsistente("La pregunta necesitaba demasiadas consultas. Concrétala")
+
+
+def _sin_nulos(esquema: dict[str, Any]) -> tuple[dict[str, Any], bool]:
+    """Algunos proveedores no admiten "este tipo o null": se vuelve un campo opcional."""
+    opciones = esquema.get("anyOf")
+    if not opciones:
+        return esquema, False
+    [tipo] = [o for o in opciones if o.get("type") != "null"]
+    resto = {k: v for k, v in esquema.items() if k != "anyOf"}
+    return {**tipo, **resto}, True
+
+
+def herramientas_compatibles() -> list[dict[str, Any]]:
+    """Las mismas herramientas, en el formato de OpenAI."""
+    resultado = []
+    for herramienta in HERRAMIENTAS:
+        propiedades, obligatorias = {}, []
+        for nombre, esquema in herramienta["input_schema"]["properties"].items():
+            propiedades[nombre], opcional = _sin_nulos(esquema)
+            if not opcional:
+                obligatorias.append(nombre)
+        parametros = {"type": "object", "properties": propiedades, "required": obligatorias}
+        resultado.append(
+            {
+                "type": "function",
+                "function": {
+                    "name": herramienta["name"],
+                    "description": herramienta["description"],
+                    "parameters": parametros,
+                },
+            }
+        )
+    return resultado
+
+
+def preguntar_compatible(
+    cliente: Any, modelo: str, pregunta: str, db: Session, usuario: UsuarioDB, dia: date
+) -> Respuesta:
+    """Como `preguntar`, para los proveedores con el formato de OpenAI."""
+    mensajes: list[dict[str, Any]] = [
+        {"role": "system", "content": _instrucciones(db, usuario, dia)},
+        {"role": "user", "content": pregunta},
+    ]
+    herramientas = herramientas_compatibles()
+    entrada = salida = 0
+    limite = monotonic() + PLAZO
+
+    for _ in range(MAX_VUELTAS):
+        if monotonic() > limite:
+            raise ErrorAsistente("La respuesta estaba tardando demasiado")
+        db.commit()
+        respuesta = cliente.chat(modelo, list(mensajes), herramientas, MAX_TOKENS)
+        consumo = respuesta.get("usage") or {}
+        entrada += consumo.get("prompt_tokens") or 0
+        salida += consumo.get("completion_tokens") or 0
+
+        try:
+            opcion = respuesta["choices"][0]
+            mensaje = opcion["message"]
+            motivo = opcion.get("finish_reason")
+            llamadas = mensaje.get("tool_calls") or []
+        except (KeyError, IndexError, TypeError, AttributeError):
+            raise ErrorAsistente("El modelo no ha devuelto ninguna respuesta") from None
+
+        if motivo == "content_filter":
+            raise ErrorAsistente("El modelo no ha querido responder a esa pregunta")
+        if motivo == "length":
+            raise ErrorAsistente("La respuesta era demasiado larga. Concreta la pregunta")
+
+        if not llamadas:
+            texto = mensaje.get("content")
+            if not isinstance(texto, str) or not texto.strip():
+                raise ErrorAsistente("El modelo no ha devuelto ninguna respuesta")
+            return Respuesta(texto.strip(), entrada, salida)
+
+        # El mensaje se devuelve tal cual: algunos proveedores añaden datos que esperan de vuelta.
+        mensajes.append(mensaje)
+        for llamada in llamadas:
+            try:
+                funcion = llamada["function"]
+                datos = json.loads(funcion.get("arguments") or "{}")
+                if not isinstance(datos, dict):
+                    raise ValueError("Los argumentos no son un objeto")
+                contenido = ejecutar(funcion["name"], datos, db, usuario, dia)
+            except (AttributeError, KeyError, TypeError, ValueError) as error:
+                contenido = f"Error: {error}"
+            mensajes.append(
+                {"role": "tool", "tool_call_id": llamada.get("id"), "content": contenido}
+            )
 
     raise ErrorAsistente("La pregunta necesitaba demasiadas consultas. Concrétala")

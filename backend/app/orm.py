@@ -20,6 +20,7 @@ class EstacionDB(Base):
     latitud: Mapped[float]
     longitud: Mapped[float]
     altitud: Mapped[int]
+    provincia: Mapped[str] = mapped_column(String(50), server_default="Murcia", index=True)
 
 
 class LecturaDB(Base):

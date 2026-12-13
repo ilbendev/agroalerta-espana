@@ -30,7 +30,7 @@ def _grados(valor: float) -> str:
 
 def trocear(bloques: list[str]) -> list[str]:
     """Junta los bloques en tantos mensajes como hagan falta."""
-    mensajes = ["AgroAlerta Murcia: riesgos previstos en tus estaciones"]
+    mensajes = ["AgroAlerta España: riesgos previstos en tus estaciones"]
     for bloque in [*bloques, PIE]:
         if len(mensajes[-1]) + len(bloque) + 2 > MAX_CARACTERES:
             mensajes.append(bloque)

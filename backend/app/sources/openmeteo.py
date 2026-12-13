@@ -4,6 +4,8 @@ La descarga y la lectura van separadas para poder probar la lectura sin internet
 """
 
 import json
+import time
+from collections.abc import Callable
 from datetime import date
 from urllib.parse import urlencode
 from urllib.request import urlopen
@@ -13,6 +15,8 @@ from .modelos import Estacion, PrevisionDiaria
 URL = "https://api.open-meteo.com/v1/forecast"
 ATRIBUCION = "Previsión: Open-Meteo.com (CC BY 4.0)"
 DIAS = 7
+# Todas las coordenadas de España no caben en una sola dirección web.
+POR_PETICION = 100
 
 # Nombre en Open-Meteo -> nombre en nuestro modelo
 VARIABLES = {
@@ -24,7 +28,6 @@ VARIABLES = {
 
 
 def construir_url(estaciones: list[Estacion]) -> str:
-    # Una sola petición para todas las estaciones.
     parametros = {
         "latitude": ",".join(str(e.latitud) for e in estaciones),
         "longitude": ",".join(str(e.longitud) for e in estaciones),
@@ -56,6 +59,16 @@ def leer_prevision(contenido: bytes, estaciones: list[Estacion]) -> list[Previsi
     return previsiones
 
 
-def descargar_prevision(estaciones: list[Estacion]) -> list[PrevisionDiaria]:
-    with urlopen(construir_url(estaciones), timeout=60) as respuesta:
-        return leer_prevision(respuesta.read(), estaciones)
+def descargar_prevision(
+    estaciones: list[Estacion],
+    abrir: Callable = urlopen,
+    esperar: Callable[[float], None] = time.sleep,
+) -> list[PrevisionDiaria]:
+    previsiones = []
+    for inicio in range(0, len(estaciones), POR_PETICION):
+        if inicio:
+            esperar(1)  # el servicio es gratuito: sin ráfagas
+        tanda = estaciones[inicio : inicio + POR_PETICION]
+        with abrir(construir_url(tanda), timeout=60) as respuesta:
+            previsiones += leer_prevision(respuesta.read(), tanda)
+    return previsiones

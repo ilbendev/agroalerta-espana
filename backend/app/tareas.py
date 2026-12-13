@@ -16,9 +16,11 @@ from .orm import EstacionDB, LecturaDB
 from .sources import openmeteo, siar
 from .sources.modelos import Estacion
 
-DIAS_INICIALES = 30
-# SiAR admite 10.000 registros al día: 32 estaciones x 280 días = 8.960.
+# Con unas 500 estaciones, una semana ya son 3.500 registros (100 por minuto).
+DIAS_INICIALES = 7
 MAX_DIAS = 280
+# Límite diario de SiAR.
+MAX_REGISTROS_DIA = 10_000
 
 
 class TareaError(Exception):
@@ -31,7 +33,14 @@ def actualizar_previsiones() -> tuple[int, int]:
     with SessionLocal() as session, session.begin():
         estaciones = [
             Estacion(
-                e.codigo, e.red, e.paraje, e.municipio, e.latitud, e.longitud, e.altitud
+                e.codigo,
+                e.red,
+                e.paraje,
+                e.municipio,
+                e.latitud,
+                e.longitud,
+                e.altitud,
+                e.provincia,
             )
             for e in session.scalars(select(EstacionDB).order_by(EstacionDB.codigo))
         ]
@@ -66,11 +75,16 @@ def actualizar_siar(dias: int | None = None, avisar: Callable[[str], None] = pri
         )
     rangos = {
         codigo_siar: rango_a_pedir(ultimas.get(codigo), ayer, dias)
-        for codigo, codigo_siar in siar.EQUIVALENCIAS.items()
-        if codigo in estaciones
+        for codigo_siar, codigo in siar.codigos_a_pedir(estaciones).items()
     }
     if not rangos:
         raise TareaError("No hay estaciones. Carga antes el histórico.")
+    registros = sum((hasta - desde).days + 1 for desde, hasta in rangos.values())
+    if registros > MAX_REGISTROS_DIA:
+        raise TareaError(
+            f"Serían {registros} registros y SiAR admite {MAX_REGISTROS_DIA} al día. "
+            "Usa menos días."
+        )
 
     lotes = siar.planificar(rangos)
     avisar(f"{len(rangos)} estaciones, {len(lotes)} lotes (como mucho uno por minuto lleno)")

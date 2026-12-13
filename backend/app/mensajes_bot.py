@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 from . import vinculos
 
 AYUDA = (
-    "Soy el bot de AgroAlerta Murcia. Para recibir avisos, entra en la web, "
+    "Soy el bot de AgroAlerta España. Para recibir avisos, entra en la web, "
     "pulsa «Conectar Telegram» y abre el enlace. Con /stop dejas de recibirlos."
 )
 

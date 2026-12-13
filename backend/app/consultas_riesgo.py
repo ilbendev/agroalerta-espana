@@ -18,6 +18,7 @@ def buscar_riesgos(
     desde: date,
     dias: int,
     codigos: list[str] | None = None,
+    provincia: str | None = None,
 ) -> RiesgosOut:
     """`codigos=None` revisa todas las estaciones; una lista vacía, ninguna."""
     hasta = desde + timedelta(days=dias - 1)
@@ -29,6 +30,8 @@ def buscar_riesgos(
     )
     if codigos is not None:
         consulta = consulta.where(EstacionDB.codigo.in_(codigos))
+    if provincia:
+        consulta = consulta.where(EstacionDB.provincia == provincia)
     filas = db.execute(consulta).all()
 
     helada = tipo is TipoRiesgo.helada
@@ -44,6 +47,7 @@ def buscar_riesgos(
                 codigo=estacion.codigo,
                 paraje=estacion.paraje,
                 municipio=estacion.municipio,
+                provincia=estacion.provincia,
                 dias=[],
             ),
         )

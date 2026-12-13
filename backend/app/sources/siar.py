@@ -21,6 +21,8 @@ from .modelos import LecturaDiaria
 URL = "https://servicio.mapa.gob.es/siarapi/API/V1/Datos/Diarios/ESTACION"
 ATRIBUCION = "SiAR, Ministerio de Agricultura, Pesca y Alimentación"
 MAX_REGISTROS_MINUTO = 100
+# Con 60 o más estaciones en la misma dirección el servicio responde con un error 500.
+MAX_ESTACIONES_PETICION = 40
 ESPERA_SEGUNDOS = 61
 
 # Nuestro código -> código en SiAR. Emparejadas por coordenadas (menos de 500 m)
@@ -36,6 +38,26 @@ EQUIVALENCIAS = {
     "TP42": "MU117", "TP52": "MU130", "TP73": "MU119", "TP91": "MU128",
 }
 NUESTRO_CODIGO = {siar: nuestro for nuestro, siar in EQUIVALENCIAS.items()}
+# Fuera de Murcia nuestro código es el de SiAR con este prefijo.
+PREFIJO = "S-"
+
+
+def nuestro_codigo(codigo_siar: str) -> str:
+    if codigo_siar in NUESTRO_CODIGO:
+        return NUESTRO_CODIGO[codigo_siar]
+    # En Murcia solo valen las emparejadas a mano.
+    if codigo_siar.startswith("MU"):
+        raise ValueError(f"Estación de SiAR sin equivalencia: {codigo_siar}")
+    return f"{PREFIJO}{codigo_siar}"
+
+
+def codigos_a_pedir(nuestros: set[str]) -> dict[str, str]:
+    """Código en SiAR -> nuestro código, solo de las estaciones que existen."""
+    pedir = {siar: nuestro for nuestro, siar in EQUIVALENCIAS.items() if nuestro in nuestros}
+    pedir.update(
+        {c.removeprefix(PREFIJO): c for c in sorted(nuestros) if c.startswith(PREFIJO)}
+    )
+    return pedir
 
 
 class SiarError(Exception):
@@ -67,7 +89,9 @@ def planificar(rangos: dict[str, tuple[date, date]]) -> list[Lote]:
         inicio = desde
         while inicio <= hasta:
             fin = min(hasta, inicio + timedelta(days=MAX_REGISTROS_MINUTO - 1))
-            por_lote = MAX_REGISTROS_MINUTO // ((fin - inicio).days + 1)
+            por_lote = min(
+                MAX_ESTACIONES_PETICION, MAX_REGISTROS_MINUTO // ((fin - inicio).days + 1)
+            )
             for i in range(0, len(codigos), por_lote):
                 lotes.append(Lote(tuple(codigos[i : i + por_lote]), inicio, fin))
             inicio = fin + timedelta(days=1)
@@ -89,11 +113,9 @@ def leer_lecturas(contenido: bytes) -> list[LecturaDiaria]:
     lecturas = []
     for fila in json.loads(contenido).get("datos") or []:
         codigo_siar = fila["Estacion"]
-        if codigo_siar not in NUESTRO_CODIGO:
-            raise ValueError(f"Estación de SiAR sin equivalencia: {codigo_siar}")
         lecturas.append(
             LecturaDiaria(
-                estacion=NUESTRO_CODIGO[codigo_siar],
+                estacion=nuestro_codigo(codigo_siar),
                 fecha=date.fromisoformat(fila["Fecha"][:10]),
                 temp_media=fila.get("TempMedia"),
                 temp_max=fila.get("TempMax"),

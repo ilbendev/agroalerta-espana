@@ -3,7 +3,7 @@ from zoneinfo import ZoneInfo
 
 
 def hoy() -> date:
-    # El contenedor va en UTC; el día que importa es el de Murcia.
+    # El contenedor va en UTC; el día que importa es el de España (península).
     return datetime.now(ZoneInfo("Europe/Madrid")).date()
 
 

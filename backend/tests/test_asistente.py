@@ -80,7 +80,7 @@ def simular(*respuestas):
 
 def preguntar(cliente, sesion, clave=CLAVE, **datos):
     cuerpo = {"pregunta": "¿Habrá heladas?", **datos}
-    cabeceras = {**sesion, "X-Clave-Anthropic": clave}
+    cabeceras = {**sesion, "X-Clave-IA": clave}
     return cliente.post("/asistente", json=cuerpo, headers=cabeceras)
 
 

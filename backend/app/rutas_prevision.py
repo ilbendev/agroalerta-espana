@@ -62,8 +62,9 @@ def listar_riesgos(
     dia_actual: Hoy,
     dias: Annotated[int, Query(ge=1, le=DIAS)] = DIAS,
     umbral: float | None = None,
+    provincia: str | None = None,
 ) -> RiesgosOut:
     """Estaciones con al menos un día de riesgo en los próximos `dias` (hoy incluido)."""
     if umbral is None:
         umbral = UMBRAL_HELADA if tipo is TipoRiesgo.helada else UMBRAL_CALOR
-    return buscar_riesgos(db, tipo, umbral, dia_actual, dias)
+    return buscar_riesgos(db, tipo, umbral, dia_actual, dias, provincia=provincia)

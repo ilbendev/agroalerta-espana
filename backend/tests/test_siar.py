@@ -93,6 +93,6 @@ def test_el_error_no_contiene_el_token():
 def test_rango_incremental():
     ayer = date(2030, 3, 31)
 
-    assert rango_a_pedir(None, ayer, None) == (date(2030, 3, 2), ayer)
+    assert rango_a_pedir(None, ayer, None) == (date(2030, 3, 25), ayer)
     assert rango_a_pedir(date(2030, 3, 29), ayer, None) == (date(2030, 3, 29), ayer)
     assert rango_a_pedir(date(2030, 3, 29), ayer, 7) == (date(2030, 3, 25), ayer)

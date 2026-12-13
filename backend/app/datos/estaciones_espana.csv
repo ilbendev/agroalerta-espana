@@ -1,0 +1,494 @@
+codigo,red,paraje,municipio,provincia,latitud,longitud,altitud
+S-AB10,SiAR,Caudete,Caudete,Albacete,38.73444,-0.97972,563
+S-AB11,SiAR,Hellín,Hellín,Albacete,38.46467,-1.66101,498
+S-AB12,SiAR,Tarazona de la Mancha,Tarazona de la Mancha,Albacete,39.23633,-1.92586,721
+S-AB02,SiAR,Juanaco,Villarrobledo,Albacete,39.26611,-2.65694,705
+S-AB03,SiAR,Almansa,Almansa,Albacete,38.90306,-1.1075,679
+S-AB05,SiAR,Albacete,Albacete,Albacete,38.94917,-1.90167,689
+S-AB06,SiAR,Ontur,Ontur,Albacete,38.62278,-1.49556,659
+S-AB07,SiAR,Pozo Cañada,Albacete,Albacete,38.79917,-1.75417,829
+S-AB08,SiAR,La Gineta,"Gineta, La",Albacete,39.09972,-2.01417,696
+S-AB09,SiAR,Motilleja,Motilleja,Albacete,39.16444,-1.76972,680
+S-A10,SiAR,Almoradí,Almoradí,Alicante/Alacant,38.03139,-0.77444,58
+S-A101,SiAR,Elx EEA,Elche/Elx,Alicante/Alacant,38.2482,-0.69606,62
+S-A102,SiAR,Callosa d'en Sarrià,Callosa d'En Sarrià,Alicante/Alacant,38.65025,-0.1045,165
+S-A1020,SiAR,Callosa d'en Sarrià (malla),Callosa d'En Sarrià,Alicante/Alacant,38.64998,-0.10462,170
+S-A13,SiAR,Catral,Catral,Alicante/Alacant,38.15306,-0.80556,6
+S-A15,SiAR,Altea,Altea,Alicante/Alacant,38.60333,-0.07944,75
+S-A18,SiAR,Planes,Planes,Alicante/Alacant,38.78472,-0.35278,439
+S-A19,SiAR,Villena,Villena,Alicante/Alacant,38.59528,-0.87528,488
+S-A02,SiAR,Camp de Mirra,"Campo de Mirra/Camp de Mirra, el",Alicante/Alacant,38.67917,-0.77278,589
+S-A20,SiAR,Agost,Agost,Alicante/Alacant,38.42139,-0.64972,281
+S-A21,SiAR,Orihuela - La Murada,Orihuela,Alicante/Alacant,38.1811,-0.95861,98
+S-A03,SiAR,Vila Joiosa,"Villajoyosa/Vila Joiosa, la",Alicante/Alacant,38.52778,-0.25611,73
+S-A04,SiAR,Ondara,Ondara,Alicante/Alacant,38.81833,0.00639,38
+S-A05,SiAR,Dénia Gata,Dénia,Alicante/Alacant,38.7925,0.0825,86
+S-A06,SiAR,Pinoso,"Pinós, el/Pinoso",Alicante/Alacant,38.42722,-1.06056,629
+S-A08,SiAR,Monforte del Cid,Monforte del Cid,Alicante/Alacant,38.39889,-0.73028,259
+S-A09,SiAR,Crevillente,Crevillent,Alicante/Alacant,38.24056,-0.78306,73
+S-AL01,SiAR,La Mojonera,"Mojonera, La",Almería,36.78722,-2.70417,137
+S-AL10,SiAR,Adra,Adra,Almería,36.74667,-2.99222,2
+S-AL11,SiAR,Níjar,Níjar,Almería,36.95056,-2.15806,169
+S-AL12,SiAR,Tíjola,Tíjola,Almería,37.37833,-2.45944,776
+S-AL02,SiAR,Almería,Almería,Almería,36.83528,-2.40222,5
+S-AL201,SiAR,Cajamar - PITA,Almería,Almería,36.87541,-2.33588,111
+S-AL04,SiAR,Tabernas,Tabernas,Almería,37.09111,-2.30222,502
+S-AL05,SiAR,Fiñana,Fiñana,Almería,37.15667,-2.83861,958
+S-AL06,SiAR,Virgen de Fátima-Cuevas de Almanzora,Cuevas del Almanzora,Almería,37.38889,-1.77028,173
+S-AL07,SiAR,Huércal-Overa,Huércal-Overa,Almería,37.41222,-1.88417,303
+S-AL08,SiAR,Cuevas de Almanzora,Cuevas del Almanzora,Almería,37.25667,-1.80028,28
+S-AV01,SiAR,Nava de Arévalo,Nava de Arévalo,Ávila,40.98139,-4.78111,863
+S-AV101,SiAR,Muñogalindo,Muñogalindo,Ávila,40.57722,-4.93472,1131
+S-AV102,SiAR,Losar del Barco,"Losar del Barco, El",Ávila,40.37278,-5.52778,1028
+S-BA01,SiAR,Zalamea de la Serena,Zalamea de la Serena,Badajoz,38.67861,-5.69083,455
+S-BA101,SiAR,Mérida,Mérida,Badajoz,38.845,-6.31917,265
+S-BA102,SiAR,Azuaga,Azuaga,Badajoz,38.39139,-5.70778,546
+S-BA103,SiAR,Puebla de Alcocer,Puebla de Alcocer,Badajoz,39.07444,-5.09556,506
+S-BA104,SiAR,Fuente de Cantos,Fuente de Cantos,Badajoz,38.20833,-6.3075,607
+S-BA105,SiAR,Don Benito-EFA,Don Benito,Badajoz,38.98444,-5.85889,255
+S-BA106,SiAR,Santa Amalia,Santa Amalia,Badajoz,39.01306,-5.98528,252
+S-BA107,SiAR,Torrefresneda,Guareña,Badajoz,39.00321,-6.11329,256
+S-BA108,SiAR,Navalvillar de Pela,Navalvillar de Pela,Badajoz,39.1236,-5.39471,332
+S-BA109,SiAR,Aceuchal,Aceuchal,Badajoz,38.6662,-6.50138,335
+S-BA02,SiAR,Monterrubio de la Serena,Monterrubio de la Serena,Badajoz,38.59139,-5.38333,496
+S-BA203,SiAR,Bercial,Badajoz,Badajoz,38.87694,-6.82778,188
+S-BA204,SiAR,Rueda Chica,Badajoz,Badajoz,38.91278,-6.73278,185
+S-BA205,SiAR,La Orden,Lobón,Badajoz,38.86,-6.66528,185
+S-BA206,SiAR,Arroyo,Arroyo de San Serván,Badajoz,38.85806,-6.47278,219
+S-BA210,SiAR,Palazuelo,Villar de Rena,Badajoz,39.10222,-5.7425,270
+S-BA04,SiAR,Villagonzalo,Villagonzalo,Badajoz,38.83694,-6.18583,259
+S-BA05,SiAR,Jerez de los Caballeros,Jerez de los Caballeros,Badajoz,38.28111,-6.73667,264
+S-BA06,SiAR,Olivenza,Olivenza,Badajoz,38.72083,-7.05778,202
+S-BA08,SiAR,Don Benito,Don Benito,Badajoz,38.9275,-5.89583,269
+S-BA09,SiAR,Villafranca de los Barros,Villafranca de los Barros,Badajoz,38.57528,-6.34833,403
+S-IB01,SiAR,Santa Eulalia,Santa Eulalia del Río,Illes Balears,39.01,1.43972,120
+S-IB10,SiAR,Calviá,Calvià,Illes Balears,39.55111,2.46444,30
+S-IB11,SiAR,S' Estany des Peix,Formentera,Illes Balears,38.72694,1.39778,7
+S-IB02,SiAR,Inca,Inca,Illes Balears,39.68361,2.93833,78
+S-IB03,SiAR,Manacor,Manacor,Illes Balears,39.54583,3.17139,79
+S-IB04,SiAR,Son Ferriol,Palma,Illes Balears,39.56222,2.72583,8
+S-IB05,SiAR,Felanitx,Felanitx,Illes Balears,39.47528,3.08611,82
+S-IB06,SiAR,Sa Pobla,"Pobla, Sa",Illes Balears,39.80278,3.04222,4
+S-IB08,SiAR,Es Mercadal,"Mercadal, Es",Illes Balears,40.00361,4.09806,40
+S-BU101,SiAR,Valle de Losa,Valle de Losa,Burgos,42.96639,-3.23583,635
+S-BU102,SiAR,Condado de Treviño,Condado de Treviño,Burgos,42.74028,-2.78333,562
+S-BU02,SiAR,Valle de Valdelucio,Valle de Valdelucio,Burgos,42.74611,-4.13278,971
+S-BU03,SiAR,Lerma,Lerma,Burgos,42.03944,-3.76778,823
+S-BU04,SiAR,Tardajos,Tardajos,Burgos,42.34583,-3.8025,824
+S-BU05,SiAR,Vadocondes,Vadocondes,Burgos,41.63694,-3.57667,813
+S-BU07,SiAR,Santa Gadea del Cid,Santa Gadea del Cid,Burgos,42.70167,-3.075,525
+S-CC01,SiAR,Casatejada,Casatejada,Cáceres,39.86778,-5.67806,267
+S-CC10,SiAR,Valdeiñigos-Tejeda de Tíetar,Tejeda de Tiétar,Cáceres,39.96,-5.86,236
+S-CC101,SiAR,Hurdes-Azabal,Casar de Palomero,Cáceres,40.29833,-6.30556,482
+S-CC103,SiAR,Guadalupe,Guadalupe,Cáceres,39.38694,-5.34806,740
+S-CC104,SiAR,Alcantara,Alcántara,Cáceres,39.74639,-6.89806,333
+S-CC105,SiAR,Mirabel,Mirabel,Cáceres,39.85333,-6.21028,538
+S-CC107,SiAR,Rebollar,Rebollar,Cáceres,40.14869,-5.89765,499
+S-CC108,SiAR,Tiétar,Talayuela,Cáceres,40.04033,-5.5497,266
+S-CC109,SiAR,Valdeíñigos II,Tejeda de Tiétar,Cáceres,39.97378,-5.86377,262
+S-CC11,SiAR,Jarandilla de la Vera,Jarandilla de la Vera,Cáceres,40.10139,-5.64611,493
+S-CC12,SiAR,Gargantilla,Gargantilla,Cáceres,40.23889,-5.94139,591
+S-CC14,SiAR,Coria-Puebla de Argeme,Coria,Cáceres,39.96427,-6.45546,238
+S-CC16,SiAR,Moraleja,Moraleja,Cáceres,40.06639,-6.68778,270
+S-CC17,SiAR,Valdastillas,Valdastillas,Cáceres,40.14104,-5.87583,586
+S-CC18,SiAR,Valdesalor,Cáceres,Cáceres,39.36778,-6.32889,375
+S-CC19,SiAR,Zarza de Granadilla,Zarza de Granadilla,Cáceres,40.20806,-6.03306,376
+S-CC04,SiAR,Aldehuela del Jerte,Aldehuela de Jerte,Cáceres,40.00806,-6.23,269
+S-CC07,SiAR,Madrigalejo,Madrigalejo,Cáceres,39.13556,-5.59528,293
+S-CC09,SiAR,Peraleda de la Mata,Peraleda de la Mata,Cáceres,39.86083,-5.46389,322
+S-CA01,SiAR,Basurta-Jerez de la Frontera,Jerez de la Frontera,Cádiz,36.75694,-6.01722,39
+S-CA10,SiAR,Puerto de Santa María,"Puerto de Santa María, El",Cádiz,36.60443,-6.17148,3
+S-CA101,SiAR,IFAPA Centro de Chipiona,Chipiona,Cádiz,36.75083,-6.39972,7
+S-CA11,SiAR,Sanlúcar de Barrameda,Sanlúcar de Barrameda,Cádiz,36.71889,-6.33,29
+S-CA02,SiAR,Jerez de la Frontera,Jerez de la Frontera,Cádiz,36.6425,-6.01333,17
+S-CA04,SiAR,Villamartín,Villamartín,Cádiz,36.84306,-5.62361,146
+S-CA05,SiAR,Conil de la Frontera,Conil de la Frontera,Cádiz,36.33278,-6.1325,22
+S-CA06,SiAR,Vejer de la Frontera,Vejer de la Frontera,Cádiz,36.285,-5.84,13
+S-CA07,SiAR,Jimena de la Frontera,Jimena de la Frontera,Cádiz,36.41361,-5.38361,50
+S-CS01,SiAR,Vall d'Uixó,"Vall d'Uixó, la",Castellón/Castelló,39.79583,-0.23028,105
+S-CS101,SiAR,Vila-real EEA,Vila-real,Castellón/Castelló,39.94492,-0.13726,66
+S-CS11,SiAR,Onda,Onda,Castellón/Castelló,39.96778,-0.19139,114
+S-CS13,SiAR,VILA-REAL,Vila-real,Castellón/Castelló,39.92373,-0.08461,42
+S-CS03,SiAR,San Rafael del Río,San Rafael del Río,Castellón/Castelló,40.59389,0.3675,217
+S-CS05,SiAR,Castelló Benadresa,Castellón de la Plana/Castelló de la Plana,Castellón/Castelló,39.98917,-0.11889,85
+S-CS07,SiAR,Ribera de Cabanes,Cabanes,Castellón/Castelló,40.13389,0.14639,16
+S-CS08,SiAR,Nules,Nules,Castellón/Castelló,39.8617,-0.16226,21
+S-CS09,SiAR,Segorbe,Segorbe,Castellón/Castelló,39.81722,-0.48306,346
+S-CR01,SiAR,Alcázar de San Juan,Alcázar de San Juan,Ciudad Real,39.21,-3.2,652
+S-CR10,SiAR,Manzanares,Manzanares,Ciudad Real,39.12278,-3.35361,646
+S-CR11,SiAR,Montiel,Montiel,Ciudad Real,38.69694,-2.88139,883
+S-CR03,SiAR,Porzuna,Porzuna,Ciudad Real,39.23417,-4.23056,610
+S-CR04,SiAR,Ciudad Real,Ciudad Real,Ciudad Real,39.04222,-3.98944,619
+S-CR05,SiAR,Bolaños,Bolaños de Calatrava,Ciudad Real,38.94917,-3.62139,641
+S-CR07,SiAR,Argamasilla de Alba,Argamasilla de Alba,Ciudad Real,39.07611,-3.0575,702
+S-CR08,SiAR,Herencia,Herencia,Ciudad Real,39.37889,-3.33028,641
+S-CR09,SiAR,Daimiel,Daimiel,Ciudad Real,39.00833,-3.69278,631
+S-CO01,SiAR,Belmez,Belmez,Córdoba,38.25417,-5.20944,503
+S-CO101,SiAR,IFAPA Centro de Cabra,Cabra,Córdoba,37.49806,-4.43083,543
+S-CO102,SiAR,IFAPA Centro de Hinojosa del Duque,Hinojosa del Duque,Córdoba,38.49611,-5.11528,543
+S-CO02,SiAR,Adamuz,Adamuz,Córdoba,37.9975,-4.44528,145
+S-CO04,SiAR,Hornachuelos,Hornachuelos,Córdoba,37.71972,-5.16,130
+S-CO05,SiAR,El Carpio,"Carpio, El",Córdoba,37.91389,-4.50389,171
+S-CO06,SiAR,Córdoba,Córdoba,Córdoba,37.85694,-4.80278,94
+S-CO07,SiAR,Santaella,Santaella,Córdoba,37.52222,-4.88528,196
+S-CO08,SiAR,Baena,Baena,Córdoba,37.69139,-4.30583,310
+S-CO09,SiAR,Palma del Rio,Palma del Río,Córdoba,37.72556,-5.22694,58
+S-C01,SiAR,A Capela,"Capela, A",A Coruña,43.44778,-8.05472,374
+S-C02,SiAR,Boimorto,Boimorto,A Coruña,43.03361,-8.14167,412
+S-CU01,SiAR,El Sanchón,Casas de Fernando Alonso,Cuenca,39.36389,-2.29556,717
+S-CU02,SiAR,Pedernoso,"Pedernoso, El",Cuenca,39.47306,-2.75889,700
+S-CU03,SiAR,El Picazo,"Picazo, El",Cuenca,39.45472,-2.09139,703
+S-CU04,SiAR,Barajas de Melo,Barajas de Melo,Cuenca,40.11576,-2.93619,690
+S-CU05,SiAR,Cañete,Cañete,Cuenca,40.02833,-1.65,1035
+S-CU07,SiAR,Villaconejos de Trabaque,Villaconejos de Trabaque,Cuenca,40.41333,-2.32472,795
+S-CU08,SiAR,Villanueva de la Jara,Villanueva de la Jara,Cuenca,39.40444,-1.84694,776
+S-CU09,SiAR,Mariana,Mariana,Cuenca,40.1525,-2.14139,939
+S-GR01,SiAR,Baza,Baza,Granada,37.56444,-2.7675,718
+S-GR10,SiAR,Padul,Padul,Granada,37.01861,-3.60028,747
+S-GR101,SiAR,IFAPA Centro Camino del Purchil,Granada,Granada,37.17194,-3.63833,630
+S-GR102,SiAR,Huéneja,Huéneja,Granada,37.21503,-2.96348,1110
+S-GR11,SiAR,Almuñecar,Almuñécar,Granada,36.75167,-3.67889,29
+S-GR12,SiAR,Pinos Puente Casanueva,Pinos Puente,Granada,37.24187,-3.78557,549
+S-GR02,SiAR,Puebla de Don Fadrique,Puebla de Don Fadrique,Granada,37.87583,-2.38167,1017
+S-GR03,SiAR,Loja,Loja,Granada,37.16917,-4.13806,463
+S-GR05,SiAR,Iznalloz,Iznalloz,Granada,37.41639,-3.55139,921
+S-GR06,SiAR,Jerez del Marquesado,Jerez del Marquesado,Granada,37.19028,-3.14972,1201
+S-GR07,SiAR,Cádiar,Cádiar,Granada,36.92306,-3.18389,928
+S-GR08,SiAR,Zafarraya,Zafarraya,Granada,36.99028,-4.15361,892
+S-GU02,SiAR,Jadraque,Jadraque,Guadalajara,40.92694,-2.94639,783
+S-GU03,SiAR,Armuña de Tajuña,Armuña de Tajuña,Guadalajara,40.53028,-3.01389,738
+S-GU05,SiAR,Prados Redondos,Prados Redondos,Guadalajara,40.79583,-1.79833,1109
+S-GU06,SiAR,Illana,Illana,Guadalajara,40.20889,-2.98611,582
+S-GU09,SiAR,Marchamalo,Guadalajara,Guadalajara,40.68056,-3.20972,692
+S-H10,SiAR,Almonte,Almonte,Huelva,37.14806,-6.47639,13
+S-H101,SiAR,IFAPA Centro Huelva. Finca El Cebollar,Moguer,Huelva,37.24028,-6.80222,63
+S-H102,SiAR,IFAPA Centro Huelva. El Cebollar Bajo Plástico,Moguer,Huelva,37.24083,-6.80111,64
+S-H103,SiAR,Almonte bajo plástico,Almonte,Huelva,37.07508,-6.56174,38
+S-H107,SiAR,Palos de la Frontera bajo plástico,Palos de la Frontera,Huelva,37.20729,-6.8631,11
+S-H11,SiAR,Gibraleón - Manzorrales,Gibraleón,Huelva,37.30886,-7.01541,43
+S-H12,SiAR,Moguer El Fresno,Moguer,Huelva,37.19156,-6.83831,41
+S-H02,SiAR,Lepe,Lepe,Huelva,37.23608,-7.2425,47
+S-H03,SiAR,Gibraleón,Gibraleón,Huelva,37.41222,-7.05972,147
+S-H05,SiAR,Niebla,Niebla,Huelva,37.34694,-6.73528,28
+S-H06,SiAR,Aroche,Aroche,Huelva,37.95806,-6.945,293
+S-H07,SiAR,La Puebla de Guzmán,Puebla de Guzmán,Huelva,37.55194,-7.24833,248
+S-H08,SiAR,El Campillo,"Campillo, El",Huelva,37.66083,-6.59917,383
+S-H09,SiAR,La Palma del Condado,"Palma del Condado, La",Huelva,37.36694,-6.54139,171
+S-HU01,SiAR,Valfarta,Valfarta,Huesca,41.53139,-0.14778,358
+S-HU10,SiAR,Candasnos,Candasnos,Huesca,41.45972,0.09417,307
+S-HU12,SiAR,Huerto,Huerto,Huesca,41.94778,-0.13722,395
+S-HU13,SiAR,Gurrea de Gállego,Gurrea de Gállego,Huesca,41.99278,-0.73111,364
+S-HU14,SiAR,Banastón,Aínsa-Sobrarbe,Huesca,42.39028,0.16917,559
+S-HU15,SiAR,Alfántega,Alfántega,Huesca,41.82167,0.14778,246
+S-HU17,SiAR,Fraga,Fraga,Huesca,41.495,0.35389,96
+S-HU18,SiAR,Tardienta,Tardienta,Huesca,41.96917,-0.5075,362
+S-HU19,SiAR,San Esteban de Litera,San Esteban de Litera,Huesca,41.88278,0.30417,312
+S-HU02,SiAR,Zaidín,Zaidín,Huesca,41.63694,0.28889,178
+S-HU20,SiAR,Monte Julia,Belver de Cinca,Huesca,41.74222,0.23167,270
+S-HU21,SiAR,Sodeto,Alberuela de Tubo,Huesca,41.88389,-0.25722,314
+S-HU22,SiAR,Santa Cilia de Jaca,Santa Cilia,Huesca,42.57694,-0.70778,730
+S-HU03,SiAR,Alcolea de Cinca,Alcolea de Cinca,Huesca,41.74083,0.07306,219
+S-HU04,SiAR,Tamarite de Litera,Tamarite de Litera,Huesca,41.78095,-0.37714,216
+S-HU05,SiAR,Lanaja,Lanaja,Huesca,41.78639,-0.33778,360
+S-HU06,SiAR,Selgua,Monzón,Huesca,41.9397,-0.12647,306
+S-HU07,SiAR,Barbastro,Barbastro,Huesca,42.01333,0.1125,410
+S-HU08,SiAR,Sariñena,Sariñena,Huesca,41.77139,-0.17639,288
+S-HU09,SiAR,Huesca,Huesca,Huesca,42.10528,-0.3775,429
+S-J01,SiAR,Huesa,Huesa,Jaén,37.74722,-3.06167,779
+S-J101,SiAR,Torreperogil,Torreperogil,Jaén,37.97417,-3.24389,535
+S-J102,SiAR,Villacarrillo,Villacarrillo,Jaén,38.06333,-3.20028,649
+S-J103,SiAR,Jódar,Jódar,Jaén,37.87833,-3.33417,486
+S-J104,SiAR,IFAPA Centro Mengibar,Mengíbar,Jaén,37.94083,-3.7875,293
+S-J11,SiAR,Chiclana de Segura,Chiclana de Segura,Jaén,38.30278,-2.99639,571
+S-J12,SiAR,La Higuera de Arjona,Lahiguera,Jaén,37.94861,-4.0075,257
+S-J14,SiAR,Santo Tomé,Santo Tomé,Jaén,38.02917,-3.08278,537
+S-J15,SiAR,Jaén,Jaén,Jaén,37.89056,-3.77111,299
+S-J16,SiAR,Marmolejo,Marmolejo,Jaén,38.04889,-4.1825,240
+S-J02,SiAR,Pozo Alcón,Pozo Alcón,Jaén,37.67167,-2.93,881
+S-J03,SiAR,San José de los Propios,Úbeda,Jaén,37.85778,-3.23028,494
+S-J04,SiAR,Sabiote,Sabiote,Jaén,38.07944,-3.23528,791
+S-J05,SiAR,Torreblascopedro,Torreblascopedro,Jaén,37.98861,-3.68917,275
+S-J06,SiAR,Alcaudete,Alcaudete,Jaén,37.57722,-4.07833,640
+S-J07,SiAR,Mancha Real,Mancha Real,Jaén,37.91639,-3.59639,407
+S-J08,SiAR,Ubeda,Úbeda,Jaén,37.94278,-3.30028,343
+S-LE01,SiAR,Carracedelo,Carracedelo,León,42.56945,-6.70874,472
+S-LE02,SiAR,Mansilla mayor,Mansilla Mayor,León,42.50639,-5.43278,791
+S-LE03,SiAR,Cubillas de los Oteros,Cubillas de los Oteros,León,42.39778,-5.51174,768
+S-LE04,SiAR,Zotes del Páramo,Zotes del Páramo,León,42.2575,-5.73694,779
+S-LE05,SiAR,Quintana del Marco,Quintana del Marco,León,42.21806,-5.83917,749
+S-LE06,SiAR,Hospital de Orbigo,Hospital de Órbigo,León,42.45972,-5.89667,819
+S-LE07,SiAR,Bustillo del Páramo,Bustillo del Páramo,León,42.46444,-5.77222,853
+S-LE09,SiAR,Santas Martas,Santas Martas,León,42.44083,-5.26,876
+S-LU01,SiAR,Castro de Rei,Castro de Rei,Lugo,43.15472,-7.4875,400
+S-LU02,SiAR,Monforte de Lemos,Monforte de Lemos,Lugo,42.50667,-7.50139,331
+S-M01,SiAR,Center: Finca experimental,San Fernando de Henares,Madrid,40.41194,-3.49639,553
+S-M102,SiAR,Villa del Prado,Villa del Prado,Madrid,40.25083,-4.27278,466
+S-M02,SiAR,Arganda,Arganda del Rey,Madrid,40.31083,-3.49778,532
+S-M03,SiAR,Aranjuez,Aranjuez,Madrid,40.04139,-3.63028,486
+S-M04,SiAR,Fuentidueña de Tajo,Fuentidueña de Tajo,Madrid,40.10694,-3.17389,552
+S-M05,SiAR,San Martín de la Vega,San Martín de la Vega,Madrid,40.23306,-3.55972,516
+S-M06,SiAR,Chinchón,Chinchón,Madrid,40.19194,-3.46861,532
+S-MA01,SiAR,Málaga,Málaga,Málaga,36.75639,-4.5375,55
+S-MA10,SiAR,Antequera,Villanueva de la Concepción,Málaga,37.03417,-4.5625,440
+S-MA101,SiAR,IFAPA Centro de Campanillas,Málaga,Málaga,36.72889,-4.56056,63
+S-MA11,SiAR,Archidona,Archidona,Málaga,37.10385,-4.41828,529
+S-MA02,SiAR,Vélez-Málaga,Vélez-Málaga,Málaga,36.79583,-4.13139,33
+S-MA04,SiAR,Estepona,Estepona,Málaga,36.44444,-5.20972,185
+S-MA06,SiAR,Sierra Yeguas,Sierra de Yeguas,Málaga,37.13833,-4.83583,467
+S-MA07,SiAR,IFAPA Churriana,Málaga,Málaga,36.67361,-4.50306,17
+S-MA08,SiAR,Pizarra,Pizarra,Málaga,36.76667,-4.715,71
+S-MA09,SiAR,Cártama,Cártama,Málaga,36.71667,-4.67806,78
+S-NA10,SiAR,08 Miranda de Arga,Miranda de Arga,Navarra,42.51111,-1.80861,344
+S-NA101,SiAR,20 Cadreita,Cadreita,Navarra,42.20778,-1.71806,267
+S-NA102,SiAR,19 Bardenas Reales (Barranco),Condominio_varios_municipios,Navarra,42.26417,-1.65556,298
+S-NA103,SiAR,15 Sartaguda,Sartaguda,Navarra,42.36167,-2.05111,307
+S-NA104,SiAR,11 Olite,Olite/Erriberri,Navarra,42.42378,-1.66258,397
+S-NA105,SiAR,14 Traibuenas,Murillo el Cuende,Navarra,42.36139,-1.61528,312
+S-NA106,SiAR,01 Arazuri,Cendea de Olza/Oltza Zendea,Navarra,42.80972,-1.72333,396
+S-NA107,SiAR,03 Lumbier,Lumbier,Navarra,42.66528,-1.27556,484
+S-NA108,SiAR,04 Ancin,Murieta,Navarra,42.65556,-2.17167,469
+S-NA109,SiAR,21 Corella,Corella,Navarra,42.11556,-1.83972,429
+S-NA11,SiAR,12 Falces,Falces,Navarra,42.40876,-1.79257,292
+S-NA110,SiAR,18 Funes,Funes,Navarra,42.28778,-1.80667,391
+S-NA111,SiAR,09 Lerin,Lerín,Navarra,42.50333,-1.97611,354
+S-NA13,SiAR,10 Bargota,Bargota,Navarra,42.4795,-2.2979,380
+S-NA14,SiAR,17 Bardenas Reales (El Plano),Condominio_varios_municipios,Navarra,42.29706,-1.51741,428
+S-NA15,SiAR,26 Los Arcos,"Arcos, Los",Navarra,42.54122,-2.18319,415
+S-NA16,SiAR,27 Sesma,Sesma,Navarra,42.47529,-2.1253,438
+S-NA17,SiAR,San Adrián,San Adrián,Navarra,42.35833,-1.9,380
+S-NA18,SiAR,Tudela,Tudela,Navarra,42.09332,-1.57738,283
+S-NA02,SiAR,23 Fitero,Fitero,Navarra,42.04792,-1.84131,464
+S-NA03,SiAR,24 Cascante,Cascante,Navarra,42.03623,-1.72261,344
+S-NA04,SiAR,25 Ablitas,Ablitas,Navarra,41.99827,-1.64337,341
+S-NA05,SiAR,06 Aibar,Aibar/Oibar,Navarra,42.55806,-1.31639,419
+S-NA06,SiAR,07 San Martín de Unx,San Martín de Unx,Navarra,42.51278,-1.61167,444
+S-NA07,SiAR,13 Murillo el Fruto,Murillo el Fruto,Navarra,42.38472,-1.48694,345
+S-NA08,SiAR,02 Adiós,Adiós,Navarra,42.68639,-1.74722,442
+S-NA09,SiAR,05 Artajona,Artajona,Navarra,42.58333,-1.79056,360
+S-P01,SiAR,Torquemada,Torquemada,Palencia,42.05111,-4.30111,741
+S-P101,SiAR,Villaeles de Valdavia,Villaeles de Valdavia,Palencia,42.56278,-4.585,885
+S-P102,SiAR,Bárcena de Campos,Bárcena de Campos,Palencia,42.48596,-4.48922,855
+S-P103,SiAR,Abia de las Torres,Abia de las Torres,Palencia,42.44038,-4.41689,822
+S-P104,SiAR,Lomilla de Aguilar,Aguilar de Campoo,Palencia,42.75889,-4.29466,905
+S-P02,SiAR,Villamuriel de Cerrato,Villamuriel de Cerrato,Palencia,41.94611,-4.4875,736
+S-P03,SiAR,Fuentes de Nava,Fuentes de Nava,Palencia,42.08111,-4.71889,741
+S-P04,SiAR,Villoldo,Villoldo,Palencia,42.27139,-4.59194,801
+S-P06,SiAR,Herrera de Pisuerga,Herrera de Pisuerga,Palencia,42.48944,-4.2525,808
+S-P07,SiAR,Villaluenga de la Vega,Villaluenga de la Vega,Palencia,42.52806,-4.77472,917
+S-P08,SiAR,Lantadilla,Lantadilla,Palencia,42.34583,-4.27778,792
+S-GC01,SiAR,Gáldar,Gáldar,Las Palmas,28.15583,-15.665,7
+S-GC101,SiAR,La Torrecilla,Haría,Las Palmas,29.1802,-13.47149,287
+S-GC103,SiAR,La Degollada,Yaiza,Las Palmas,28.93713,-13.77158,244
+S-GC104,SiAR,Barranquillo Frío,Santa María de Guía de Gran Canaria,Las Palmas,28.09526,-15.61067,745
+S-GC105,SiAR,La Tornera,"Palmas de Gran Canaria, Las",Las Palmas,28.0543,-15.46224,383
+S-GC106,SiAR,El Galeón,Santa Brígida,Las Palmas,28.03288,-15.49569,483
+S-GC107,SiAR,La Culata,Tejeda,Las Palmas,27.98708,-15.59776,1285
+S-GC108,SiAR,Tunte,San Bartolomé de Tirajana,Las Palmas,27.90237,-15.55606,586
+S-GC109,SiAR,La Geria,Yaiza,Las Palmas,28.97611,-13.72028,284
+S-GC110,SiAR,La Granja,Arrecife,Las Palmas,29.06109,-13.55813,107
+S-GC111,SiAR,La Montaña,Haría,Las Palmas,29.12237,-13.52671,630
+S-GC112,SiAR,Osorio,Teror,Las Palmas,28.0736,-15.54309,639
+S-GC02,SiAR,San Nicolás de Tolentino,"Aldea de San Nicolás, La",Las Palmas,27.9875,-15.78556,55
+S-GC03,SiAR,Santa Lucía - Vecindario,Santa Lucía de Tirajana,Las Palmas,27.84194,-15.43028,49
+S-GC04,SiAR,Vega de San Mateo,Vega de San Mateo,Las Palmas,28.01917,-15.53278,762
+S-GC05,SiAR,Arucas,Arucas,Las Palmas,28.12944,-15.51389,220
+S-GC07,SiAR,Tinajo,Tinajo,Las Palmas,29.05,-13.65944,254
+S-GC09,SiAR,Antigua - Pozo Negro,Antigua,Las Palmas,28.3325,-13.94278,68
+S-SA01,SiAR,Ciudad Rodrigo,Ciudad Rodrigo,Salamanca,40.59,-6.53861,616
+S-SA101,SiAR,Arabayona,Arabayona de Mógica,Salamanca,41.03611,-5.36389,851
+S-SA102,SiAR,Ejeme,Ejeme,Salamanca,40.78417,-5.53056,813
+S-SA03,SiAR,Aldearrubia,Aldearrubia,Salamanca,40.98944,-5.48278,797
+S-TF10,SiAR,Los Llanos de Aridane,"Llanos de Aridane, Los",Santa Cruz de Tenerife,28.65328,-17.92669,308
+S-TF101,SiAR,Los Llanos de Aridane II,"Llanos de Aridane, Los",Santa Cruz de Tenerife,28.66444,-17.91889,383
+S-TF102,SiAR,Fuencaliente,Fuencaliente de la Palma,Santa Cruz de Tenerife,28.48722,-17.86611,73
+S-TF105,SiAR,Valle Guerra-Isamar,San Cristóbal de La Laguna,Santa Cruz de Tenerife,28.51222,-16.3875,293
+S-TF106,SiAR,Valle Guerra-Pajalillos,San Cristóbal de La Laguna,Santa Cruz de Tenerife,28.52778,-16.38778,110
+S-TF107,SiAR,El Socorro,Breña Alta,Santa Cruz de Tenerife,28.65667,-17.77306,177
+S-TF108,SiAR,El Pico,San Cristóbal de La Laguna,Santa Cruz de Tenerife,28.52472,-16.37,256
+S-TF109,SiAR,Garimba,San Cristóbal de La Laguna,Santa Cruz de Tenerife,28.50583,-16.38917,493
+S-TF11,SiAR,Barlovento,Barlovento,Santa Cruz de Tenerife,28.82833,-17.77972,110
+S-TF110,SiAR,Puntallana - Vivero,Puntallana,Santa Cruz de Tenerife,28.743,-17.73628,306
+S-TF111,SiAR,Arico,Arico,Santa Cruz de Tenerife,28.13101,-16.47215,135
+S-TF112,SiAR,Las Galletas Aire Libre,Arona,Santa Cruz de Tenerife,28.03986,-16.65269,93
+S-TF113,SiAR,Las Galletas Invernadero,Arona,Santa Cruz de Tenerife,28.04031,-16.65267,95
+S-TF114,SiAR,Guía de Isora Aire Libre,Guía de Isora,Santa Cruz de Tenerife,28.21447,-16.78965,476
+S-TF116,SiAR,La Orotava - El Rincón,"Orotava, La",Santa Cruz de Tenerife,28.40657,-16.51432,214
+S-TF117,SiAR,Arico - El Helecho,Arico,Santa Cruz de Tenerife,28.21698,-16.49067,930
+S-TF118,SiAR,Ravelo,Tacoronte,Santa Cruz de Tenerife,28.45387,-16.40849,922
+S-TF119,SiAR,Tejina Aire Libre,San Cristóbal de La Laguna,Santa Cruz de Tenerife,28.53236,-16.39554,69
+S-TF120,SiAR,Tejina Invernadero,San Cristóbal de La Laguna,Santa Cruz de Tenerife,28.5325,-16.39576,67
+S-TF121,SiAR,La Guancha,Icod de los Vinos,Santa Cruz de Tenerife,28.37904,-16.73476,17
+S-TF122,SiAR,Vilaflor,Vilaflor,Santa Cruz de Tenerife,28.14422,-16.62807,1258
+S-TF123,SiAR,Güímar - Toponegro,Güímar,Santa Cruz de Tenerife,28.32646,-16.4057,291
+S-TF124,SiAR,Arico_2,Arico,Santa Cruz de Tenerife,28.1722,-16.48841,441
+S-TF125,SiAR,Tegueste,Tegueste,Santa Cruz de Tenerife,28.50702,-16.35806,360
+S-TF126,SiAR,Icod - Llanito Perera,Icod de los Vinos,Santa Cruz de Tenerife,28.36476,-16.69466,421
+S-TF127,SiAR,La Orotava - Ratiño,"Orotava, La",Santa Cruz de Tenerife,28.38282,-16.54429,365
+S-TF128,SiAR,Gúímar - Morra del Tanque,Arafo,Santa Cruz de Tenerife,28.34195,-16.43327,713
+S-TF129,SiAR,Los Silos - Tierra del Trigo,"Silos, Los",Santa Cruz de Tenerife,28.35156,-16.80356,537
+S-TF13,SiAR,Las Galletas,Arona,Santa Cruz de Tenerife,28.03861,-16.68054,68
+S-TF130,SiAR,Santa Úrsula - Los Castaños,Santa Úrsula,Santa Cruz de Tenerife,28.41048,-16.49471,564
+S-TF131,SiAR,Santiago del Teide - El Hoyo,Santiago del Teide,Santa Cruz de Tenerife,28.30439,-16.80397,992
+S-TF132,SiAR,Buenavista - El Palmar,Buenavista del Norte,Santa Cruz de Tenerife,28.33812,-16.85272,561
+S-TF133,SiAR,Tacoronte,Tacoronte,Santa Cruz de Tenerife,28.47625,-16.39426,644
+S-TF134,SiAR,La Matanza,"Matanza de Acentejo, La",Santa Cruz de Tenerife,28.44945,-16.43799,650
+S-TF135,SiAR,La Victoria,"Victoria de Acentejo, La",Santa Cruz de Tenerife,28.42116,-16.45006,825
+S-TF136,SiAR,La Orotava - La Suerte,"Orotava, La",Santa Cruz de Tenerife,28.37394,-16.5417,526
+S-TF137,SiAR,Benijos,"Orotava, La",Santa Cruz de Tenerife,28.36118,-16.54642,925
+S-TF138,SiAR,Palo Blanco,"Realejos, Los",Santa Cruz de Tenerife,28.36849,-16.57725,601
+S-TF139,SiAR,Icod - Redondo,Icod de los Vinos,Santa Cruz de Tenerife,28.35109,-16.69832,639
+S-TF14,SiAR,Tijarafe,Tijarafe,Santa Cruz de Tenerife,28.6808,-17.95218,431
+S-TF140,SiAR,Guía de Isora - Chio,Guía de Isora,Santa Cruz de Tenerife,28.23354,-16.78924,736
+S-TF142,SiAR,Guía de Isora - El Pozo,Guía de Isora,Santa Cruz de Tenerife,28.20019,-16.76309,708
+S-TF143,SiAR,Granadilla - Pinalete,Granadilla de Abona,Santa Cruz de Tenerife,28.127,-16.60588,880
+S-TF144,SiAR,Granadilla - Charco del pino,Granadilla de Abona,Santa Cruz de Tenerife,28.09902,-16.58461,522
+S-TF145,SiAR,Güímar - Badajoz,Güímar,Santa Cruz de Tenerife,28.30149,-16.42663,435
+S-TF146,SiAR,Güímar - Lomo de Mena,Güímar,Santa Cruz de Tenerife,28.26971,-16.41979,517
+S-TF147,SiAR,Santa Úrsula - Media,Santa Úrsula,Santa Cruz de Tenerife,28.41758,-16.4776,530
+S-TF148,SiAR,Santa Úrsula - Baja,Santa Úrsula,Santa Cruz de Tenerife,28.43281,-16.49051,205
+S-TF149,SiAR,Arico - Icor,Arico,Santa Cruz de Tenerife,28.20673,-16.4562,372
+S-TF150,SiAR,El Rosario,"Rosario, El",Santa Cruz de Tenerife,28.45731,-16.33837,654
+S-TF151,SiAR,La Orotava - Aguamansa,"Orotava, La",Santa Cruz de Tenerife,28.36154,-16.497,1064
+S-TF152,SiAR,Ruígomez - Galería del Cubo,Santa Cruz de Tenerife,Santa Cruz de Tenerife,28.33904,-16.7946,880
+S-TF153,SiAR,Adeje - Hoya Grande Aire Libre,Adeje,Santa Cruz de Tenerife,28.14275,-16.77957,132
+S-TF154,SiAR,Adeje - Hoya Grande Invernadero,Adeje,Santa Cruz de Tenerife,28.14289,-16.77933,135
+S-TF155,SiAR,Guía de Isora - Alcalá,Guía de Isora,Santa Cruz de Tenerife,28.21101,-16.82956,29
+S-TF156,SiAR,Candelaria - Araya,Candelaria,Santa Cruz de Tenerife,28.3705,-16.39749,526
+S-TF157,SiAR,Taganana,Santa Cruz de Tenerife,Santa Cruz de Tenerife,28.55991,-16.22798,305
+S-TF158,SiAR,Igueste,Santa Cruz de Tenerife,Santa Cruz de Tenerife,28.53227,-16.15727,79
+S-TF159,SiAR,Buenavista,Buenavista del Norte,Santa Cruz de Tenerife,28.38118,-16.84588,70
+S-TF160,SiAR,Los Silos Aire Libre,"Silos, Los",Santa Cruz de Tenerife,28.37601,-16.82227,50
+S-TF161,SiAR,Los Silos Invernadero,"Silos, Los",Santa Cruz de Tenerife,28.37604,-16.82176,51
+S-TF162,SiAR,Realejos - Icod el Alto,"Realejos, Los",Santa Cruz de Tenerife,28.37296,-16.61426,800
+S-TF163,SiAR,Fasnia - Eres,Fasnia,Santa Cruz de Tenerife,28.22969,-16.41735,105
+S-TF164,SiAR,La Laguna,San Cristóbal de La Laguna,Santa Cruz de Tenerife,28.47794,-16.31961,559
+S-TF165,SiAR,Puerto Naos,"Llanos de Aridane, Los",Santa Cruz de Tenerife,28.58246,-17.90724,21
+S-TF02,SiAR,Guía de Isora,Guía de Isora,Santa Cruz de Tenerife,28.22833,-16.83361,89
+S-TF03,SiAR,Güímar,Güímar,Santa Cruz de Tenerife,28.31778,-16.38306,119
+S-TF04,SiAR,La Fuente - Buenavista del Norte,Buenavista del Norte,Santa Cruz de Tenerife,28.37028,-16.86083,77
+S-TF05,SiAR,San Sebastián de La Gomera,San Sebastián de la Gomera,Santa Cruz de Tenerife,28.10278,-17.12389,47
+S-TF06,SiAR,Hermigua,Hermigua,Santa Cruz de Tenerife,28.16694,-17.19722,146
+S-TF07,SiAR,Puerto de la Cruz,Puerto de la Cruz,Santa Cruz de Tenerife,28.41056,-16.53444,113
+S-TF08,SiAR,Frontera,Frontera,Santa Cruz de Tenerife,27.77806,-18.01333,34
+S-SG01,SiAR,Gomezserracín,Gomezserracín,Segovia,41.30139,-4.29806,813
+S-SG02,SiAR,Nava de la Asunción,Nava de la Asunción,Segovia,41.17167,-4.47639,802
+S-SE10,SiAR,La Luisiana,"Luisiana, La",Sevilla,37.525,-5.22806,173
+S-SE101,SiAR,IFAPA Centro Las Torres-Tomejil. Finca Tomejil,Carmona,Sevilla,37.40083,-5.5875,75
+S-SE11,SiAR,Osuna,Osuna,Sevilla,37.255,-5.13472,198
+S-SE12,SiAR,La Rinconada,"Rinconada, La",Sevilla,37.45667,-5.92472,25
+S-SE13,SiAR,Sanlúcar La Mayor,Sanlúcar la Mayor,Sevilla,37.42167,-6.255,63
+S-SE15,SiAR,Lora del Río,Lora del Río,Sevilla,37.66083,-5.54056,44
+S-SE16,SiAR,Los Molares,"Molares, Los",Sevilla,37.17611,-5.67278,77
+S-SE17,SiAR,Guillena,Guillena,Sevilla,37.51444,-6.06417,48
+S-SE18,SiAR,Puebla Cazalla,"Puebla de Cazalla, La",Sevilla,37.21806,-5.35083,193
+S-SE19,SiAR,IFAPA  Centro Las Torres-Tomejil,Alcalá del Río,Sevilla,37.5125,-5.96389,12
+S-SE02,SiAR,Las Cabezas de San Juan,"Cabezas de San Juan, Las",Sevilla,37.01556,-5.88444,13
+S-SE20,SiAR,Isla Mayor,"Puebla del Río, La",Sevilla,37.11361,-6.12111,2
+S-SE21,SiAR,IFAPA Centro de Los Palacios,"Palacios y Villafranca, Los",Sevilla,37.18611,-5.94583,10
+S-SE22,SiAR,Villanueva del Río y Minas,Villanueva del Río y Minas,Sevilla,37.5925,-5.68861,31
+S-SE03,SiAR,Lebrija I,Lebrija,Sevilla,36.97639,-6.12611,1
+S-SE05,SiAR,Aznalcázar,Aznalcázar,Sevilla,37.15167,-6.27333,2
+S-SE07,SiAR,La Puebla del Río,"Puebla del Río, La",Sevilla,37.22583,-6.13361,3
+S-SE08,SiAR,La Puebla del Río II,"Puebla del Río, La",Sevilla,37.08,-6.04639,2
+S-SE09,SiAR,Ecija,Écija,Sevilla,37.59278,-5.07694,109
+S-SO01,SiAR,Almazán,Almazán,Soria,41.46028,-2.50083,950
+S-SO101,SiAR,Hinojosa del Campo,Hinojosa del Campo,Soria,41.73556,-2.09472,1038
+S-SO02,SiAR,San Esteban de Gormaz,San Esteban de Gormaz,Soria,41.56528,-3.21917,854
+S-SO03,SiAR,Fuentecantos,Fuentecantos,Soria,41.83167,-2.43361,1019
+S-TE01,SiAR,Calanda,Calanda,Teruel,40.96083,-0.20917,437
+S-TE02,SiAR,Puig Moreno,Alcañiz,Teruel,41.09667,-0.23861,323
+S-TE03,SiAR,Híjar,Híjar,Teruel,41.21528,-0.52917,301
+S-TE04,SiAR,Monreal del Campo,Monreal del Campo,Teruel,40.78056,-1.35528,947
+S-TE05,SiAR,Teruel,Teruel,Teruel,40.34694,-1.16583,913
+S-TE06,SiAR,Villarquemado,Villarquemado,Teruel,40.52556,-1.28944,989
+S-TO01,SiAR,Vegas de San Antonio,"Pueblanueva, La",Toledo,39.95583,-4.69972,388
+S-TO10,SiAR,La Puebla de Almoradiel,"Puebla de Almoradiel, La",Toledo,39.60889,-3.13583,680
+S-TO11,SiAR,Magán,Magán,Toledo,39.935,-3.94222,504
+S-TO12,SiAR,Mora,Mora,Toledo,39.66444,-3.7725,734
+S-TO03,SiAR,Calera y chozas,Calera y Chozas,Toledo,39.87,-4.96861,387
+S-TO04,SiAR,Los Navalmorales,"Navalmorales, Los",Toledo,39.7225,-4.65694,717
+S-TO05,SiAR,Alcolea de Tajo,Alcolea de Tajo,Toledo,39.81444,-5.14083,365
+S-TO07,SiAR,Recas,Recas,Toledo,40.05611,-3.97806,589
+S-TO08,SiAR,Villarrubia de Santiago,Villarrubia de Santiago,Toledo,40.03472,-3.33417,546
+S-TO09,SiAR,La Rinconada,"Puebla de Montalbán, La",Toledo,39.83194,-4.40361,411
+S-V01,SiAR,Pedralba,Pedralba,Valencia/València,39.56694,-0.7175,229
+S-V10,SiAR,Benavites,Benavites,Valencia/València,39.73028,-0.21611,2
+S-V101,SiAR,Moncada IVIA,Moncada,Valencia/València,39.58773,-0.39896,61
+S-V102,SiAR,Carcaixent EEA,Carcaixent,Valencia/València,39.1136,-0.44617,21
+S-V103,SiAR,Carlet CE Coop,Carlet,Valencia/València,39.22642,-0.54595,64
+S-V104,SiAR,Llutxent EEA,Llutxent,Valencia/València,38.93851,-0.36008,297
+S-V106,SiAR,Requena Cerrito,Requena,Valencia/València,39.50467,-1.23239,746
+S-V109,SiAR,Algimia de Alfara,Algimia de Alfara,Valencia/València,39.76678,-0.36013,167
+S-V110,SiAR,Valencia UPV,Valencia,Valencia/València,39.48362,-0.33645,3
+S-V14,SiAR,Algemesí,Algemesí,Valencia/València,39.21639,-0.43528,15
+S-V15,SiAR,Campo Arcís,Requena,Valencia/València,39.43333,-1.16194,787
+S-V17,SiAR,Picassent,Picassent,Valencia/València,39.36222,-0.4975,90
+S-V18,SiAR,Montesa,Montesa,Valencia/València,38.95444,-0.63833,250
+S-V19,SiAR,Xàtiva,Xàtiva,Valencia/València,38.99861,-0.54944,105
+S-V02,SiAR,Llíria,Llíria,Valencia/València,39.69083,-0.62694,232
+S-V20,SiAR,Sagunt,Sagunto/Sagunt,Valencia/València,39.64806,-0.29361,25
+S-V21,SiAR,Campo Arcís,Requena,Valencia/València,39.43444,-1.16472,589
+S-V22,SiAR,Villalonga,Villalonga,Valencia/València,38.89194,-0.20417,86
+S-V23,SiAR,Gandia Marxuquera,Gandia,Valencia/València,38.96417,-0.25056,105
+S-V25,SiAR,Bolbaite,Bolbaite,Valencia/València,39.06917,-0.69,272
+S-V26,SiAR,Bétera,Bétera,Valencia/València,39.59833,-0.46778,97
+S-V27,SiAR,Chulilla,Chulilla,Valencia/València,39.67667,-0.83222,375
+S-V28,SiAR,Godelleta,Godelleta,Valencia/València,39.42139,-0.67694,233
+S-V29,SiAR,Bélgida,Bèlgida,Valencia/València,38.87944,-0.45389,233
+S-V30,SiAR,Polinyà de Xúquer,Polinyà de Xúquer,Valencia/València,39.19557,-0.39438,12
+S-V04,SiAR,Benifaió,Benifaió,Valencia/València,39.28056,-0.46167,48
+S-V05,SiAR,Cheste,Cheste,Valencia/València,39.51889,-0.74417,315
+S-V06,SiAR,Tavernes de Valldigna,Tavernes de la Valldigna,Valencia/València,39.09528,-0.23778,0
+S-V07,SiAR,Castelló,Castelló,Valencia/València,39.06556,-0.52417,40
+S-VA01,SiAR,Mayorga,Mayorga,Valladolid,42.15056,-5.28806,746
+S-VA101,SiAR,Finca Zamadueñas,Valladolid,Valladolid,41.71056,-4.69778,714
+S-VA102,SiAR,Medina del Campo,Medina del Campo,Valladolid,41.31306,-4.89694,727
+S-VA103,SiAR,Rueda,Rueda,Valladolid,41.40389,-4.98278,752
+S-VA104,SiAR,Villalón de Campos,Villalón de Campos,Valladolid,42.12692,-4.97717,770
+S-VA02,SiAR,Torrecilla de la Orden,Torrecilla de la Orden,Valladolid,41.2275,-5.21417,774
+S-VA03,SiAR,Olmedo,Olmedo,Valladolid,41.31028,-4.68611,743
+S-VA05,SiAR,Encinas de Esgueva,Encinas de Esgueva,Valladolid,41.76694,-4.1025,800
+S-VA06,SiAR,Tordesillas,Tordesillas,Valladolid,41.48667,-4.99861,671
+S-VA07,SiAR,Valbuena de Duero,Valbuena de Duero,Valladolid,41.64333,-4.2675,743
+S-VA08,SiAR,Medina de Rioseco,Medina de Rioseco,Valladolid,41.86056,-5.07056,731
+S-ZA01,SiAR,Colinas de Trasmonte,Quiruelas de Vidriales,Zamora,42.00056,-5.81056,707
+S-ZA02,SiAR,Villaralbo,Villaralbo,Zamora,41.48194,-5.645,657
+S-ZA04,SiAR,Villalpando,Villalpando,Zamora,41.87979,-5.38947,687
+S-ZA05,SiAR,Pozuelo de Tábara,Pozuelo de Tábara,Zamora,41.78167,-5.89528,701
+S-ZA06,SiAR,Barcial del Barco,Barcial del Barco,Zamora,41.93333,-5.66694,699
+S-ZA08,SiAR,Toro,Toro,Zamora,41.50806,-5.36583,649
+S-Z01,SiAR,Almonacid de la Sierra,Almonacid de la Sierra,Zaragoza,41.45194,-1.32972,395
+S-Z11,SiAR,Montañana,Zaragoza,Zaragoza,41.71333,-0.82361,215
+S-Z14,SiAR,Borja,Borja,Zaragoza,41.855,-1.5075,376
+S-Z15,SiAR,Tarazona,Tarazona,Zaragoza,41.91611,-1.74583,521
+S-Z16,SiAR,Caspe,Caspe,Zaragoza,41.30389,-0.07083,173
+S-Z17,SiAR,Osera de Ebro,Osera de Ebro,Zaragoza,41.545,-0.53611,248
+S-Z18,SiAR,Daroca,Daroca,Zaragoza,41.10806,-1.42444,747
+S-Z02,SiAR,Belchite,Belchite,Zaragoza,41.35028,-0.72139,327
+S-Z20,SiAR,El Bayo,Ejea de los Caballeros,Zaragoza,42.17556,-1.24861,383
+S-Z21,SiAR,Tauste,Tauste,Zaragoza,42,-1.14278,360
+S-Z22,SiAR,Boquiñeni,Boquiñeni,Zaragoza,41.84306,-1.24944,226
+S-Z23,SiAR,Pastriz,Pastriz,Zaragoza,41.59417,-0.73028,179
+S-Z24,SiAR,Calatayud,Calatayud,Zaragoza,41.36278,-1.61444,523
+S-Z25,SiAR,Santa Engracia (Tauste),Tauste,Zaragoza,41.90556,-1.30972,242
+S-Z26,SiAR,Zuera,Zuera,Zaragoza,41.88833,-0.76611,288
+S-Z03,SiAR,Quinto,Quinto,Zaragoza,41.38806,-0.51861,239
+S-Z04,SiAR,Fabara,Fabara,Zaragoza,41.16778,0.15389,245
+S-Z05,SiAR,Épila,Épila,Zaragoza,41.58306,-1.28194,327
+S-Z06,SiAR,Ejea de los Caballeros,Ejea de los Caballeros,Zaragoza,42.0975,-1.19611,316
+S-Z07,SiAR,Sádaba,Sádaba,Zaragoza,42.26722,-1.30917,432
+S-Z08,SiAR,Luna,Luna,Zaragoza,42.09556,-0.93583,406
+P-VI,PUNTO,Previsión en Vitoria-Gasteiz,Vitoria-Gasteiz,Álava,42.8467,-2.6716,525
+P-B,PUNTO,Previsión en Barcelona,Barcelona,Barcelona,41.3874,2.1686,12
+P-GI,PUNTO,Previsión en Girona,Girona,Girona,41.9794,2.8214,70
+P-SS,PUNTO,Previsión en San Sebastián,San Sebastián,Guipúzcoa,43.3183,-1.9812,6
+P-LL,PUNTO,Previsión en Lleida,Lleida,Lleida,41.6176,0.62,155
+P-LO,PUNTO,Previsión en Logroño,Logroño,La Rioja,42.4627,-2.445,384
+P-OU,PUNTO,Previsión en Ourense,Ourense,Ourense,42.3358,-7.8639,132
+P-O,PUNTO,Previsión en Oviedo,Oviedo,Asturias,43.3614,-5.8494,232
+P-PO,PUNTO,Previsión en Pontevedra,Pontevedra,Pontevedra,42.431,-8.6444,20
+P-S,PUNTO,Previsión en Santander,Santander,Cantabria,43.4623,-3.81,15
+P-T,PUNTO,Previsión en Tarragona,Tarragona,Tarragona,41.1189,1.2445,68
+P-BI,PUNTO,Previsión en Bilbao,Bilbao,Vizcaya,43.263,-2.935,19
+P-CE,PUNTO,Previsión en Ceuta,Ceuta,Ceuta,35.8894,-5.3213,10
+P-ML,PUNTO,Previsión en Melilla,Melilla,Melilla,35.2923,-2.9381,30
